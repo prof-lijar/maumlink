@@ -11,6 +11,9 @@ import {
   reflectionClosingText,
   reflectionSelectionLine,
 } from '@/content/reflection'
+import { PENDING_NARRATION } from './pendingNarration'
+
+const seenIds: string[] = []
 const missing: string[] = []
 const check = (text: string | undefined, where: string) => {
   if (!text?.trim()) return
@@ -20,6 +23,8 @@ check(gameCopy.completionCheer, 'cheer')
 for (const [m, c] of Object.entries(STORY_DIALOG_COPY)) check(`${c.title} ${c.body}`, `dialog.${m}`)
 for (const file of readdirSync('content/episodes').filter((n) => n.endsWith('.json'))) {
   const e = StepEpisodeSchema.parse(JSON.parse(readFileSync(`content/episodes/${file}`, 'utf8')))
+  seenIds.push(e.id)
+  if (PENDING_NARRATION.includes(e.id)) continue
   check(e.situation.sentences.join(' '), `${e.id}.situation`)
   check(e.takeaway, `${e.id}.takeaway`)
   e.steps.forEach((step, i) => {
@@ -113,7 +118,18 @@ for (const file of readdirSync('content/episodes').filter((n) => n.endsWith('.js
  * `pnpm narration:inventory`, `pnpm narration:generate:elevenlabs`, `pnpm narration:import`.
  */
 describe('narration coverage', () => {
-  it('has a recorded clip for every sentence the app reads', () => {
+  it('has a recorded clip for every sentence the recorded stories read', () => {
     expect(missing).toEqual([])
+  })
+  it('lists only existing stories as pending, and never a reviewed one', () => {
+    expect(PENDING_NARRATION.filter((id) => !seenIds.includes(id))).toEqual([])
+    expect(PENDING_NARRATION.filter((id) => id.endsWith('01'))).toEqual([])
+    expect(seenIds.filter((id) => !PENDING_NARRATION.includes(id)).sort()).toEqual([
+      'A01',
+      'B01',
+      'C01',
+      'D01',
+      'E01',
+    ])
   })
 })

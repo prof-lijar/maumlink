@@ -37,6 +37,8 @@ for (const [id, text] of Object.entries({
   retry: '다시 한 번 생각해 볼까요?',
   situation: '상황을 살펴봐요',
   practice: '소리 내어 따라 말해 보아요. 읽어 보기만 해도 괜찮아요.',
+  // Same sentence as MULTI_SELECT_GUIDE in StepEpisodeGame (pick-several feeling steps).
+  multiSelect: '해당하는 것을 모두 골라요.',
 }))
   add(text, `screen.${id}`)
 
@@ -80,6 +82,24 @@ for (const file of readdirSync('content/episodes').filter((name) => name.endsWit
       if ('correctFeedback' in step) put(step.correctFeedback, `${at}.correctFeedback`)
       if ('retryFeedback' in step) put(step.retryFeedback, `${at}.retryFeedback`)
       if ('message' in step) put(step.message, `${at}.message`)
+      if ('solvedNote' in step) put(step.solvedNote, `${at}.solvedNote`)
+      if ('safetyCaption' in step) put(step.safetyCaption, `${at}.safetyCaption`)
+      if ('completionMessage' in step) put(step.completionMessage, `${at}.completionMessage`)
+      if ('retryMessage' in step) put(step.retryMessage, `${at}.retryMessage`)
+      if (step.kind === 'phrase_practice')
+        for (const phrase of step.phrases) {
+          put(phrase.text, `${at}.phrases.${phrase.id}`)
+          put(phrase.say, `${at}.phrases.${phrase.id}.say`)
+          put(phrase.guide, `${at}.phrases.${phrase.id}.guide`)
+          put(phrase.feedback, `${at}.phrases.${phrase.id}.feedback`)
+        }
+      if (step.kind === 'picture_pick')
+        for (const item of step.items) {
+          put(item.text, `${at}.items.${item.id}`)
+          put(item.feedback, `${at}.items.${item.id}.feedback`)
+        }
+      if (step.kind === 'turn_plan')
+        for (const option of step.options) put(option.text, `${at}.options.${option.id}`)
       if (step.kind === 'dialogue')
         step.lines.forEach((line, j) => put(line.text, `${at}.lines.${j}`))
       if (step.kind === 'note') step.lines.forEach((line, j) => put(line, `${at}.lines.${j}`))

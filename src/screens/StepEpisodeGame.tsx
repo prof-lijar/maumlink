@@ -11,6 +11,7 @@ import type { OptionId } from '@/content/schema'
 import { ChoiceCard } from '@/design/ChoiceCard'
 import { KidBackIcon } from '@/design/icons'
 import {
+  cardArt,
   conversationFaces,
   faceArt,
   sceneArt,
@@ -25,17 +26,27 @@ import {
   initialStepGame,
   inspectStepGame,
   reduceChoice,
+  pictureDone,
   reduceEmotionBody,
   reduceExpression,
+  reducePhrase,
+  reducePicture,
+  reduceReflect,
   reduceSequence,
+  reduceTurnPlan,
   saveStepGame,
   spokenTurns,
   stepDone,
+  turnPlanDone,
+  turnPlanFilled,
   type ChoiceEvent,
   type EmotionBodyEvent,
   type ExpressionEvent,
+  type PhraseEvent,
+  type PictureEvent,
   type SequenceEvent,
   type StepGame,
+  type TurnPlanEvent,
 } from '@/engine/stepGame'
 import { reduceConversation, type ConversationEvent } from '@/engine/conversation'
 import { useMvpProgress } from '@/services/mvpProgress'
@@ -48,7 +59,10 @@ import { ConversationMission } from './missions/ConversationMission'
 import { DialogueLines } from './missions/DialogueLines'
 import { EmotionBodyMatchMission } from './missions/EmotionBodyMatchMission'
 import { ExpressionChoiceMission } from './missions/ExpressionChoiceMission'
+import { PhrasePracticeMission } from './missions/PhrasePracticeMission'
+import { PicturePickMission } from './missions/PicturePickMission'
 import { SequenceOrderMission } from './missions/SequenceOrderMission'
+import { TurnPlanMission } from './missions/TurnPlanMission'
 
 type StepEvent =
   | { type: 'next' }
@@ -65,6 +79,12 @@ type StepEvent =
   | { type: 'emotionBody'; event: EmotionBodyEvent }
   | { type: 'expression'; event: ExpressionEvent }
   | { type: 'conversation'; event: ConversationEvent }
+  | { type: 'phrase'; event: PhraseEvent }
+  | { type: 'picture'; event: PictureEvent }
+  | { type: 'turnPlan'; event: TurnPlanEvent }
+
+/** Shown and read on pick-several steps (e.g. 몸의 변화 살펴보기). */
+const MULTI_SELECT_GUIDE = '해당하는 것을 모두 골라요.'
 
 /** Only the current step's state changes; earlier answers stay as they were. */
 function reduceStepGame(game: StepGame, event: StepEvent, episode: StepEpisode): StepGame {
@@ -90,10 +110,8 @@ function reduceStepGame(game: StepGame, event: StepEvent, episode: StepEpisode):
     case 'restart':
       return initialStepGame(episode)
     case 'reflect':
-      return step?.kind === 'reflect' &&
-        state?.kind === 'reflect' &&
-        step.options.some((option) => option.id === event.id)
-        ? replace({ ...state, selectedId: event.id })
+      return step?.kind === 'reflect' && state?.kind === 'reflect'
+        ? replace(reduceReflect(state, event.id, step))
         : game
     case 'choice':
       return step?.kind === 'choice' && state?.kind === 'choice'
@@ -121,6 +139,18 @@ function reduceStepGame(game: StepGame, event: StepEvent, episode: StepEpisode):
       return step?.kind === 'expression_choice' && state?.kind === 'expression_choice'
         ? replace(reduceExpression(state, event.event, step))
         : game
+    case 'phrase':
+      return step?.kind === 'phrase_practice' && state?.kind === 'phrase_practice'
+        ? replace(reducePhrase(state, event.event, step))
+        : game
+    case 'picture':
+      return step?.kind === 'picture_pick' && state?.kind === 'picture_pick'
+        ? replace(reducePicture(state, event.event, step))
+        : game
+    case 'turnPlan':
+      return step?.kind === 'turn_plan' && state?.kind === 'turn_plan'
+        ? replace(reduceTurnPlan(state, event.event, step))
+        : game
   }
 }
 
@@ -147,6 +177,7 @@ export function StepEpisodeGame({ episode }: { episode: StepEpisode }) {
   ).padStart(2, '0')
   const art = conversationFaces(avatarId)
   const labels = ['상황 보기', ...episode.steps.map((item) => item.label), '마무리']
+  const hasScene = Boolean(scenePanels[episode.id] ?? sceneArt[episode.id])
 
   useEffect(() => {
     window.scrollTo({ top: 0 })
@@ -258,42 +289,46 @@ export function StepEpisodeGame({ episode }: { episode: StepEpisode }) {
 
           {game.screen === 0 && (
             <>
-              <div className="garden-scene">
-                <div
-                  className="garden-scene__frame"
-                  data-panels={scenePanels[episode.id]?.length}
-                  role={scenePanels[episode.id] ? 'img' : undefined}
-                  aria-label={scenePanels[episode.id] ? episode.situation.alt : undefined}
-                >
-                  {scenePanels[episode.id] ? (
-                    scenePanels[episode.id]!.map((src, i) => (
+              {/* A story whose picture does not exist yet shows its text alone: no frame, no
+                  stand-in picture of another situation, and never a broken image. */}
+              <div className={hasScene ? 'garden-scene' : 'garden-scene garden-scene--text'}>
+                {hasScene && (
+                  <div
+                    className="garden-scene__frame"
+                    data-panels={scenePanels[episode.id]?.length}
+                    role={scenePanels[episode.id] ? 'img' : undefined}
+                    aria-label={scenePanels[episode.id] ? episode.situation.alt : undefined}
+                  >
+                    {scenePanels[episode.id] ? (
+                      scenePanels[episode.id]!.map((src, i) => (
+                        <img
+                          key={src}
+                          src={src}
+                          srcSet={scenePanelSrcSet(src)}
+                          sizes="(min-width: 600px) 560px, 100vw"
+                          alt=""
+                          style={{ animationDelay: `${i * 0.5}s` }}
+                        />
+                      ))
+                    ) : (
                       <img
-                        key={src}
-                        src={src}
-                        srcSet={scenePanelSrcSet(src)}
+                        src={sceneArt[episode.id]}
+                        srcSet={sceneSrcSet(episode.id)}
                         sizes="(min-width: 600px) 560px, 100vw"
-                        alt=""
-                        style={{ animationDelay: `${i * 0.5}s` }}
+                        alt={episode.situation.alt}
                       />
-                    ))
-                  ) : (
-                    <img
-                      src={sceneArt[episode.id]}
-                      srcSet={sceneSrcSet(episode.id)}
-                      sizes="(min-width: 600px) 560px, 100vw"
-                      alt={episode.situation.alt}
-                    />
-                  )}
-                  {episode.situation.bubbles && (
-                    <div className="garden-scene__bubbles" aria-hidden="true">
-                      {episode.situation.bubbles.map((bubble, i) => (
-                        <span key={i} style={{ animationDelay: `${0.6 + i * 0.4}s` }}>
-                          {bubble}
-                        </span>
-                      ))}
-                    </div>
-                  )}
-                </div>
+                    )}
+                    {episode.situation.bubbles && (
+                      <div className="garden-scene__bubbles" aria-hidden="true">
+                        {episode.situation.bubbles.map((bubble, i) => (
+                          <span key={i} style={{ animationDelay: `${0.6 + i * 0.4}s` }}>
+                            {bubble}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                )}
                 <div className="garden-card garden-guide garden-story">
                   {episode.situation.sentences.map((sentence, i) => (
                     <p key={i} style={{ animationDelay: `${i * 0.35}s` }}>
@@ -317,6 +352,7 @@ export function StepEpisodeGame({ episode }: { episode: StepEpisode }) {
               dispatch={dispatch}
               headingRef={headingRef}
               art={art}
+              episodeId={episode.id}
               onTalkBusy={setTalkBusy}
               voiceContext={{
                 story: episode.title,
@@ -387,6 +423,7 @@ function StepBody({
   dispatch,
   headingRef,
   art,
+  episodeId,
   onTalkBusy,
   voiceContext,
 }: {
@@ -397,6 +434,8 @@ function StepBody({
   dispatch: (event: StepEvent) => void
   headingRef: RefObject<HTMLHeadingElement | null>
   art: { me: string; friend: string }
+  /** For mission card pictures (`card-<episode>-<item>`), shown once the file exists. */
+  episodeId: string
   onTalkBusy: (busy: boolean) => void
   /** Story title and situation for the optional 말로 이야기하기 reply (VoiceTalk). */
   voiceContext: VoiceContext
@@ -404,8 +443,9 @@ function StepBody({
   const state = game.steps[index]
   const chip = <span className="garden-step-label">{step.label}</span>
   const readAloud = useReadAloud()
+  // 말로 이야기하기 answers one question with one reply, so pick-several steps leave it out.
   const voiceTalk =
-    step.kind === 'reflect' || step.kind === 'choice' ? (
+    (step.kind === 'reflect' && !step.multiSelect) || step.kind === 'choice' ? (
       <VoiceTalk
         key={`voice-${index}`}
         context={{
@@ -421,13 +461,18 @@ function StepBody({
     ) : null
 
   if (step.kind === 'reflect' && state?.kind === 'reflect') {
-    const picked = step.options.find((option) => option.id === state.selectedId)
+    const multi = Boolean(step.multiSelect)
+    const chosen = multi
+      ? step.options.filter((option) => (state.selectedIds ?? []).includes(option.id))
+      : step.options.filter((option) => option.id === state.selectedId)
+    const picked = chosen.at(-1)
     return (
       <>
         {chip}
         <h1 ref={headingRef} tabIndex={-1} className="garden-title">
           {step.prompt}
         </h1>
+        {multi && <p className="garden-sort-status">{MULTI_SELECT_GUIDE}</p>}
         {summary && (
           <section
             aria-label={summary.title}
@@ -438,33 +483,44 @@ function StepBody({
             {picked && <p>{picked.text}</p>}
           </section>
         )}
-        <div role="radiogroup" aria-label={step.label} className="garden-choices">
-          {step.options.map((option) => (
-            <ChoiceCard
-              key={option.id}
-              variant="garden"
-              id={option.id as OptionId}
-              text={option.text}
-              label={option.emotionLabel}
-              imageSrc={option.emotionId ? faceArt(option.emotionId) : undefined}
-              selected={state.selectedId === option.id}
-              onSelect={(id) => {
-                // The pick, its explanation and the shared closing line, in reading order.
-                readAloud(
-                  [
-                    summary?.title,
-                    summary?.selection,
-                    reflectionChoiceText(option),
-                    option.feedback,
-                    reflectionClosingText(step),
-                  ]
-                    .filter(Boolean)
-                    .join(' '),
-                )
-                dispatch({ type: 'reflect', id })
-              }}
-            />
-          ))}
+        <div
+          role={multi ? 'group' : 'radiogroup'}
+          aria-label={step.label}
+          className="garden-choices"
+        >
+          {step.options.map((option) => {
+            const on = chosen.includes(option)
+            return (
+              <ChoiceCard
+                key={option.id}
+                variant="garden"
+                multi={multi}
+                id={option.id as OptionId}
+                text={option.text}
+                label={option.emotionLabel}
+                imageSrc={option.emotionId ? faceArt(option.emotionId) : undefined}
+                selected={on}
+                onSelect={(id) => {
+                  // The pick, its explanation and the shared closing line, in reading order.
+                  // Pick-several: taking a pick back is silent, and the closing line is read
+                  // with the first pick only.
+                  if (!multi || !on)
+                    readAloud(
+                      [
+                        summary?.title,
+                        summary?.selection,
+                        reflectionChoiceText(option),
+                        option.feedback,
+                        !multi || chosen.length === 0 ? reflectionClosingText(step) : undefined,
+                      ]
+                        .filter(Boolean)
+                        .join(' '),
+                    )
+                  dispatch({ type: 'reflect', id })
+                }}
+              />
+            )
+          })}
         </div>
         {voiceTalk}
         {!picked && step.hint && (
@@ -474,7 +530,7 @@ function StepBody({
         )}
         {picked && (
           <div role="status" className="garden-card garden-message garden-reflect">
-            {picked.feedback && <p>{picked.feedback}</p>}
+            {chosen.map((option) => option.feedback && <p key={option.id}>{option.feedback}</p>)}
             {step.closingTitle && <h2 className="garden-reflect__heading">{step.closingTitle}</h2>}
             <p className="garden-reflect__closing">{step.closing}</p>
           </div>
@@ -513,10 +569,16 @@ function StepBody({
             <small>{submitted.feedback}</small>
           </p>
         )}
-        {state.solved && submitted && (
+        {state.solved && submitted && !step.solvedNote && (
           <p role="status" className="garden-card garden-message">
             {submitted.feedback}
           </p>
+        )}
+        {state.solved && submitted && step.solvedNote && (
+          <div role="status" className="garden-card garden-message garden-reflect">
+            <p>{submitted.feedback}</p>
+            <p className="garden-reflect__closing">{step.solvedNote}</p>
+          </div>
         )}
         {step.hint && !state.solved && (
           <div className="garden-help garden-help--single">
@@ -552,7 +614,7 @@ function StepBody({
       <>
         {chip}
         <h1 ref={headingRef} tabIndex={-1} className="garden-title">
-          {step.label}
+          {step.prompt ?? step.label}
         </h1>
         <DialogueLines lines={step.lines} art={art} />
         <p className="garden-card garden-message">{step.message}</p>
@@ -643,6 +705,69 @@ function StepBody({
       />
     )
 
+  if (step.kind === 'phrase_practice' && state?.kind === 'phrase_practice')
+    return (
+      <PhrasePracticeMission
+        mission={step}
+        state={state}
+        dispatch={(event) => {
+          if (event.type === 'pick' && event.id !== state.selectedId) {
+            const phrase = step.phrases.find((item) => item.id === event.id)
+            readAloud(phrase && [phrase.text, phrase.feedback].filter(Boolean).join(' '))
+          }
+          dispatch({ type: 'phrase', event })
+        }}
+        headingRef={headingRef}
+        art={art}
+      />
+    )
+
+  if (step.kind === 'picture_pick' && state?.kind === 'picture_pick')
+    return (
+      <PicturePickMission
+        mission={step}
+        state={state}
+        dispatch={(event) => {
+          if (event.type === 'tap') {
+            // The card and what the screen then shows: its explanation, or the closing line
+            // when this tap finds the last fitting card. Once all are found the screen keeps
+            // the closing line, so a later tap reads the card's name only.
+            const item = step.items.find((candidate) => candidate.id === event.id)
+            const wasDone = pictureDone(step, state)
+            const finishes = !wasDone && pictureDone(step, reducePicture(state, event, step))
+            const shown = finishes ? step.completionMessage : wasDone ? undefined : item?.feedback
+            readAloud(item && [item.text, shown].filter(Boolean).join(' '))
+          }
+          dispatch({ type: 'picture', event })
+        }}
+        headingRef={headingRef}
+        pictureFor={(id) => cardArt(episodeId, id)}
+      />
+    )
+
+  if (step.kind === 'turn_plan' && state?.kind === 'turn_plan')
+    return (
+      <TurnPlanMission
+        mission={step}
+        state={state}
+        dispatch={(event) => {
+          if (event.type === 'pick') {
+            const option = step.options.find((candidate) => candidate.id === event.optionId)
+            const after = reduceTurnPlan(state, event, step)
+            const result = turnPlanDone(step, after)
+              ? step.completionMessage
+              : turnPlanFilled(step, after)
+                ? step.retryMessage
+                : undefined
+            readAloud(option && [option.text, result].filter(Boolean).join(' '))
+          }
+          dispatch({ type: 'turnPlan', event })
+        }}
+        headingRef={headingRef}
+        pictureFor={(id) => cardArt(episodeId, id)}
+      />
+    )
+
   return null
 }
 
@@ -658,7 +783,14 @@ function stepNarration(
   switch (step.kind) {
     case 'reflect':
       return {
-        text: [step.prompt, summary?.title, summary?.selection].filter(Boolean).join(' '),
+        text: [
+          step.prompt,
+          step.multiSelect && MULTI_SELECT_GUIDE,
+          summary?.title,
+          summary?.selection,
+        ]
+          .filter(Boolean)
+          .join(' '),
         key: 'reflect',
       }
     case 'choice': {
@@ -669,7 +801,7 @@ function stepNarration(
       if (submitted && state?.kind === 'choice')
         return {
           text: state.solved
-            ? submitted.feedback
+            ? [submitted.feedback, step.solvedNote].filter(Boolean).join(' ')
             : `다시 한 번 생각해 볼까요? ${submitted.feedback}`,
           key: `choice:${submitted.id}:${state.solved}`,
         }
@@ -677,7 +809,9 @@ function stepNarration(
     }
     case 'dialogue':
       return {
-        text: `${step.lines.map((line) => line.text).join(' ')} ${step.message}`,
+        text: [step.prompt, ...step.lines.map((line) => line.text), step.message]
+          .filter(Boolean)
+          .join(' '),
         key: 'dialogue',
       }
     case 'note':
@@ -687,7 +821,10 @@ function stepNarration(
       if (result === 'correct') return { text: step.correctFeedback, key: 'sequence:correct' }
       if (result === 'wrong' && state?.kind === 'sequence')
         return { text: step.retryFeedback, key: `sequence:wrong:${state.attempts}` }
-      return { text: `${step.title} ${step.instruction}`, key: 'sequence' }
+      return {
+        text: [step.title, step.instruction, step.safetyCaption].filter(Boolean).join(' '),
+        key: 'sequence',
+      }
     }
     case 'emotion_body_match':
       return { text: `${step.title} ${step.instruction}`, key: 'match' }
@@ -708,5 +845,14 @@ function stepNarration(
     }
     case 'conversation':
       return { text: undefined, key: 'conversation' }
+    case 'phrase_practice':
+      // The closing line is read once the child says they practised; picks read themselves.
+      return state?.kind === 'phrase_practice' && state.practiced
+        ? { text: step.completionMessage, key: 'phrase:done' }
+        : { text: `${step.title} ${step.instruction}`, key: 'phrase' }
+    case 'picture_pick':
+      return { text: `${step.title} ${step.instruction}`, key: 'picture' }
+    case 'turn_plan':
+      return { text: `${step.title} ${step.instruction}`, key: 'plan' }
   }
 }

@@ -9,8 +9,11 @@ import type {
   EmotionBodyMissionData,
   EpisodeStep,
   ExpressionChoiceMissionData,
+  PhrasePracticeMissionData,
+  PicturePickMissionData,
   SequenceMissionData,
   StepEpisode,
+  TurnPlanMissionData,
 } from '@/content/stepSchema'
 
 /* ── mission: 행동 순서 맞추기 (sequence) ──────────────────────────────────── */
@@ -232,11 +235,125 @@ export function expressionDone(mission: ExpressionChoiceMissionData, state: Expr
   return state.situationIndex === mission.situations.length - 1 && expressionPicked(mission, state)
 }
 
+/* ── mission: 말 고르기·따라 말하기 (phrase practice) ─────────────────────── */
+
+export const PhraseStateSchema = z.object({
+  kind: z.literal('phrase_practice'),
+  /** `pick` mode: the chosen phrase. Every phrase is accepted. */
+  selectedId: z.string().nullable(),
+  listened: z.boolean(),
+  practiced: z.boolean(),
+})
+export type PhraseState = z.infer<typeof PhraseStateSchema>
+export type PhraseEvent =
+  { type: 'pick'; id: string } | { type: 'listened' } | { type: 'practiced' } | { type: 'reset' }
+
+export const initialPhrase = (): PhraseState => ({
+  kind: 'phrase_practice',
+  selectedId: null,
+  listened: false,
+  practiced: false,
+})
+
+/** `say` mode is ready at once; `pick` mode once a phrase is chosen. */
+export const phraseReady = (mission: PhrasePracticeMissionData, state: PhraseState) =>
+  mission.mode === 'say' || mission.phrases.some((p) => p.id === state.selectedId)
+
+export function reducePhrase(
+  state: PhraseState,
+  event: PhraseEvent,
+  mission: PhrasePracticeMissionData,
+): PhraseState {
+  switch (event.type) {
+    case 'reset':
+      return initialPhrase()
+    case 'pick':
+      if (mission.mode !== 'pick' || !mission.phrases.some((p) => p.id === event.id)) return state
+      return state.selectedId === event.id
+        ? state
+        : { ...state, selectedId: event.id, listened: false, practiced: false }
+    case 'listened':
+      return phraseReady(mission, state) ? { ...state, listened: true } : state
+    case 'practiced':
+      // Listening is optional: reading the sentence is enough to finish.
+      return phraseReady(mission, state) ? { ...state, practiced: true } : state
+  }
+}
+
+/* ── mission: 그림 카드 고르기 (picture pick) ───────────────────────────────── */
+
+export const PictureStateSchema = z.object({
+  kind: z.literal('picture_pick'),
+  found: z.array(z.string()),
+  /** The most recently tapped card, whose explanation is showing. */
+  lastId: z.string().nullable(),
+})
+export type PictureState = z.infer<typeof PictureStateSchema>
+export type PictureEvent = { type: 'tap'; id: string } | { type: 'reset' }
+
+export const initialPicture = (): PictureState => ({
+  kind: 'picture_pick',
+  found: [],
+  lastId: null,
+})
+
+export function reducePicture(
+  state: PictureState,
+  event: PictureEvent,
+  mission: PicturePickMissionData,
+): PictureState {
+  if (event.type === 'reset') return initialPicture()
+  const item = mission.items.find((candidate) => candidate.id === event.id)
+  if (!item) return state
+  // Only fitting cards are kept; other cards just explain themselves.
+  const found =
+    item.target && !state.found.includes(item.id) ? [...state.found, item.id] : state.found
+  return { ...state, found, lastId: item.id }
+}
+
+export const pictureDone = (mission: PicturePickMissionData, state: PictureState) =>
+  mission.items.filter((item) => item.target).every((item) => state.found.includes(item.id))
+
+/* ── mission: 번갈아 정하기 (turn plan) ─────────────────────────────────────── */
+
+export const TurnPlanStateSchema = z.object({
+  kind: z.literal('turn_plan'),
+  picks: z.record(z.string(), z.string()),
+})
+export type TurnPlanState = z.infer<typeof TurnPlanStateSchema>
+export type TurnPlanEvent = { type: 'pick'; slotId: string; optionId: string } | { type: 'reset' }
+
+export const initialTurnPlan = (): TurnPlanState => ({ kind: 'turn_plan', picks: {} })
+
+export function reduceTurnPlan(
+  state: TurnPlanState,
+  event: TurnPlanEvent,
+  mission: TurnPlanMissionData,
+): TurnPlanState {
+  if (event.type === 'reset') return initialTurnPlan()
+  if (
+    !mission.slots.some((slot) => slot.id === event.slotId) ||
+    !mission.options.some((option) => option.id === event.optionId)
+  )
+    return state
+  return { ...state, picks: { ...state.picks, [event.slotId]: event.optionId } }
+}
+
+export const turnPlanFilled = (mission: TurnPlanMissionData, state: TurnPlanState) =>
+  mission.slots.every((slot) => state.picks[slot.id])
+
+/** Every option used once (e.g. 오늘 피구, 다음에 줄넘기 — or the other way round). */
+export const turnPlanDone = (mission: TurnPlanMissionData, state: TurnPlanState) =>
+  turnPlanFilled(mission, state) &&
+  new Set(mission.slots.map((slot) => state.picks[slot.id])).size === mission.options.length
+
 /* ── single picks ──────────────────────────────────────────────────────────── */
 
 const ReflectStateSchema = z.object({
   kind: z.literal('reflect'),
   selectedId: z.string().nullable(),
+  /** `multiSelect` steps (e.g. 몸의 변화); absent in saves made before it existed. */
+  selectedIds: z.array(z.string()).optional(),
   /** What the child said through 말로 이야기하기; counts as an answer like a picked card. */
   spoken: z.string().optional(),
 })
@@ -259,6 +376,9 @@ export const StepStateSchema = z.discriminatedUnion('kind', [
   EmotionBodyStateSchema,
   ExpressionStateSchema,
   ConversationStateSchema,
+  PhraseStateSchema,
+  PictureStateSchema,
+  TurnPlanStateSchema,
 ])
 export type StepState = z.infer<typeof StepStateSchema>
 export type ChoiceState = z.infer<typeof ChoiceStateSchema>
@@ -283,9 +403,30 @@ export function initialStepState(step: EpisodeStep, random = Math.random): StepS
       return initialExpression(step)
     case 'conversation':
       return initialConversation()
+    case 'phrase_practice':
+      return initialPhrase()
+    case 'picture_pick':
+      return initialPicture()
+    case 'turn_plan':
+      return initialTurnPlan()
     default:
       return { kind: 'plain' }
   }
+}
+
+type ReflectState = Extract<StepState, { kind: 'reflect' }>
+
+/** Ungraded pick: single steps replace the choice, multi-select steps toggle it. */
+export function reduceReflect(
+  state: ReflectState,
+  id: string,
+  step: Extract<EpisodeStep, { kind: 'reflect' }>,
+): ReflectState {
+  if (!step.options.some((option) => option.id === id)) return state
+  if (!step.multiSelect) return { ...state, selectedId: id }
+  const current = state.selectedIds ?? []
+  const selectedIds = current.includes(id) ? current.filter((x) => x !== id) : [...current, id]
+  return { ...state, selectedIds, selectedId: selectedIds.at(-1) ?? null }
 }
 
 export type ChoiceEvent =
@@ -326,7 +467,15 @@ export function stepDone(state: StepState | undefined, step?: EpisodeStep): bool
     case 'conversation':
       return step?.kind === 'conversation' ? conversationDone(state, step) : false
     case 'reflect':
-      return state.selectedId !== null || Boolean(state.spoken)
+      return (
+        state.selectedId !== null || (state.selectedIds?.length ?? 0) > 0 || Boolean(state.spoken)
+      )
+    case 'phrase_practice':
+      return state.practiced
+    case 'picture_pick':
+      return step?.kind === 'picture_pick' ? pictureDone(step, state) : false
+    case 'turn_plan':
+      return step?.kind === 'turn_plan' ? turnPlanDone(step, state) : false
     case 'choice':
       return state.solved || Boolean(state.spoken)
     case 'plain':
@@ -378,8 +527,32 @@ const SavedSchema = z.object({
 /** Saved references and completion claims must match the current content. */
 function validStepState(state: StepState, step: EpisodeStep): boolean {
   if (step.kind === 'dialogue' || step.kind === 'note') return state.kind === 'plain'
-  if (state.kind === 'reflect' && step.kind === 'reflect')
-    return state.selectedId === null || step.options.some((o) => o.id === state.selectedId)
+  if (state.kind === 'reflect' && step.kind === 'reflect') {
+    const exists = (id: string) => step.options.some((o) => o.id === id)
+    return (
+      (state.selectedId === null || exists(state.selectedId)) &&
+      (state.selectedIds ?? []).every(exists) &&
+      new Set(state.selectedIds).size === (state.selectedIds?.length ?? 0) &&
+      (!state.selectedIds?.length || Boolean(step.multiSelect))
+    )
+  }
+  if (state.kind === 'phrase_practice' && step.kind === 'phrase_practice')
+    return (
+      (state.selectedId === null ||
+        (step.mode === 'pick' && step.phrases.some((p) => p.id === state.selectedId))) &&
+      (!(state.practiced || state.listened) || phraseReady(step, state))
+    )
+  if (state.kind === 'picture_pick' && step.kind === 'picture_pick')
+    return (
+      new Set(state.found).size === state.found.length &&
+      state.found.every((id) => step.items.some((item) => item.id === id && item.target)) &&
+      (state.lastId === null || step.items.some((item) => item.id === state.lastId))
+    )
+  if (state.kind === 'turn_plan' && step.kind === 'turn_plan')
+    return Object.entries(state.picks).every(
+      ([slot, option]) =>
+        step.slots.some((s) => s.id === slot) && step.options.some((o) => o.id === option),
+    )
   if (state.kind === 'choice' && step.kind === 'choice') {
     const exists = (id: string | null) => id === null || step.options.some((o) => o.id === id)
     return (

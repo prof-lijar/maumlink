@@ -124,6 +124,19 @@
       }
     },
     {
+      "id": "84a43b9f5c83",
+      "text": "해당하는 것을 모두 골라요.",
+      "sources": [
+        "screen.multiSelect"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
       "id": "e5b3f573ab0a",
       "text": "이어서 할까요? 이 이야기는 아직 하는 중이에요.",
       "sources": [
@@ -238,7 +251,10 @@
       "sources": [
         "A01.steps.0.options.upset",
         "A01.steps.2.emotions.upset",
+        "A03.steps.0.options.C",
+        "A04.steps.0.options.B",
         "C01.steps.0.options.upset",
+        "C03.steps.0.options.C",
         "D01.steps.0.options.upset",
         "E01.steps.0.options.upset"
       ],
@@ -255,6 +271,7 @@
       "sources": [
         "A01.steps.0.options.worried",
         "A01.steps.2.emotions.worried",
+        "A03.steps.0.options.B",
         "B01.steps.0.options.worried",
         "B01.steps.1.options.worried.emotionLabel",
         "C01.steps.0.options.worried"
@@ -272,14 +289,21 @@
       "sources": [
         "A01.steps.0.options.not-sure",
         "A01.steps.1.options.not-sure",
+        "A03.steps.0.options.F",
+        "A04.steps.0.options.D",
+        "A04.steps.1.options.D",
         "B01.steps.0.options.not-sure",
         "B01.steps.1.options.not-sure",
         "C01.steps.0.options.not-sure",
         "C01.steps.1.options.E",
+        "C03.steps.0.options.D",
         "D01.steps.0.options.not-sure",
         "D01.steps.1.options.not-sure",
+        "D02.steps.0.options.D",
         "E01.steps.0.options.not-sure",
-        "E01.steps.1.options.not-sure"
+        "E01.steps.1.options.not-sure",
+        "E02.steps.0.options.C",
+        "E04.steps.0.options.C"
       ],
       "recorded": {
         "kyung": true,
@@ -848,6 +872,837 @@
       }
     },
     {
+      "id": "bcae95220a2c",
+      "text": "간식을 먹으려고 과자를 꺼내다가 팔로 우유컵을 건드렸어요.",
+      "sources": [
+        "A03.situation.0"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "aa58e3f36e97",
+      "text": "우유가 식탁과 바닥에 쏟아졌어요.",
+      "sources": [
+        "A03.situation.1"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "f32e0ede9dd2",
+      "text": "“앗! 우유를 쏟았네. 어떡하지?”",
+      "sources": [
+        "A03.situation.2"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "9430e0775a46",
+      "text": "우유를 쏟았을 때 어떤 기분이 들까요?",
+      "sources": [
+        "A03.steps.0.prompt"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "96007e95146f",
+      "text": "당황스러워요.",
+      "sources": [
+        "A03.steps.0.options.A"
+      ],
+      "recorded": {
+        "kyung": true,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": true
+      }
+    },
+    {
+      "id": "691ebb7f3743",
+      "text": "짜증나요.",
+      "sources": [
+        "A03.steps.0.options.D",
+        "B01.steps.1.options.annoyed.emotionLabel"
+      ],
+      "recorded": {
+        "kyung": true,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": true
+      }
+    },
+    {
+      "id": "db585874cabc",
+      "text": "괜찮아요.",
+      "sources": [
+        "A03.steps.0.options.E",
+        "A04.steps.0.options.C",
+        "E01.steps.0.options.okay",
+        "E04.steps.0.options.B"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": true
+      }
+    },
+    {
+      "id": "1e8c04313177",
+      "text": "갑자기 실수하면 당황하거나 혼날까 봐 걱정될 수 있어요. 사람마다 느끼는 마음은 다를 수 있어요.",
+      "sources": [
+        "A03.steps.0.closing"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "229d060a4846",
+      "text": "우유를 쏟았을 때 어떻게 하면 좋을까요?",
+      "sources": [
+        "A03.steps.1.prompt"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "d1dd3ba219b8",
+      "text": "혼날까 봐 쏟은 우유를 행주로 덮어 놓고 다른 곳으로 가요.",
+      "sources": [
+        "A03.steps.1.options.A"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "10379eb2a2cf",
+      "text": "혼날까 봐 실수를 숨기고 싶을 수 있어요. 하지만 행주로 덮어 놓기만 하면 우유가 제대로 닦이지 않아요. 실수했다고 말하고 함께 정리해 봐요.",
+      "sources": [
+        "A03.steps.1.options.A.feedback"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "882b81558c71",
+      "text": "잠깐 마음을 가라앉히고, 우유를 쏟았다고 알린 뒤 안전하게 닦아요.",
+      "sources": [
+        "A03.steps.1.options.B"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "fc970b294917",
+      "text": "당황스러운 마음을 가라앉히고 실수한 것을 알렸어요. 실수해도 차근차근 해결할 수 있어요.",
+      "sources": [
+        "A03.steps.1.options.B.feedback"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "36a444fde5c5",
+      "text": "짜증이 나서 “아, 몰라!”라고 말하며 우유를 그대로 두어요.",
+      "sources": [
+        "A03.steps.1.options.C"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "2b9ff01a4f7f",
+      "text": "실수하면 짜증이 날 수도 있어요. 하지만 짜증이 난다고 그대로 두면 문제가 해결되지 않아요. 잠깐 멈추고 어떻게 해결할지 생각해 봐요.",
+      "sources": [
+        "A03.steps.1.options.C.feedback"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "3031bae8d363",
+      "text": "실수해서 당황하거나 걱정될 수 있어요. 그럴 때 어떻게 하면 좋을지 생각해 봐요.",
+      "sources": [
+        "A03.steps.1.hint"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "1c8da04fa4c4",
+      "text": "실수했을 때",
+      "sources": [
+        "A03.steps.2.title"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "2d626ab38c89",
+      "text": "우유를 쏟았을 때 어떻게 하면 좋을까요? 할 순서대로 카드를 놓아 보세요.",
+      "sources": [
+        "A03.steps.2.instruction"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "b0d388ae03ea",
+      "text": "먼저 잠깐 멈추고 내 마음을 살펴봐요.",
+      "sources": [
+        "A03.steps.2.hint"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "bd6315ed7306",
+      "text": "멋져요! 마음을 가라앉히고, 알리고, 안전하게 닦아요.",
+      "sources": [
+        "A03.steps.2.correctFeedback"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "5181a5c19ddf",
+      "text": "순서를 다시 생각해 볼까요? 놓은 카드는 눌러서 뺄 수 있어요.",
+      "sources": [
+        "A03.steps.2.retryFeedback",
+        "A04.steps.3.retryFeedback",
+        "B03.steps.2.retryFeedback",
+        "C03.steps.2.retryFeedback",
+        "D02.steps.2.retryFeedback",
+        "E02.steps.2.retryFeedback",
+        "E04.steps.2.retryFeedback"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "9d97e3a9ab1b",
+      "text": "잠깐 멈추고 내 마음을 알아차려요.",
+      "sources": [
+        "A03.steps.2.cards.stop"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "03110df544f8",
+      "text": "우유를 쏟았다고 가족에게 알려요.",
+      "sources": [
+        "A03.steps.2.cards.tell"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "d954165078e0",
+      "text": "닦을 도구를 준비해 안전하게 닦아요.",
+      "sources": [
+        "A03.steps.2.cards.wipe"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "82184de3ad2d",
+      "text": "나에게 도움이 되는 말",
+      "sources": [
+        "A03.steps.3.title"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "e59c03ee6fed",
+      "text": "실수했을 때 나에게 도움이 되는 말을 골라 보아요.",
+      "sources": [
+        "A03.steps.3.instruction"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "28d2dd8c1eb9",
+      "text": "실수했을 때 내 마음을 알아차리고, 나에게 도움이 되는 말을 해줄 수 있어요!",
+      "sources": [
+        "A03.steps.3.completionMessage"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "6e89a2423cbd",
+      "text": "실수할 수도 있어. 괜찮아.",
+      "sources": [
+        "A03.steps.3.phrases.ok"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "6d717863868e",
+      "text": "당황스럽지만 해결할 수 있어.",
+      "sources": [
+        "A03.steps.3.phrases.solve"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "7c3d658d311a",
+      "text": "잠깐 멈추고 차근차근 해보자.",
+      "sources": [
+        "A03.steps.3.phrases.slow"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "29ad86f73c25",
+      "text": "누구나 실수할 수 있어요. 실수했을 때 드는 마음을 알아차리고 차근차근 해결할 수 있어요.",
+      "sources": [
+        "A03.takeaway"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "971b9b6188d0",
+      "text": "종이접기를 하는데 모서리가 잘 맞지 않아요.",
+      "sources": [
+        "A04.situation.0"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "831765184139",
+      "text": "여러 번 해도 잘되지 않아요.",
+      "sources": [
+        "A04.situation.1"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "4e71a94795e3",
+      "text": "잘 안될 때 내 마음은 어떨까요?",
+      "sources": [
+        "A04.steps.0.prompt"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "7628854fc961",
+      "text": "답답해요.",
+      "sources": [
+        "A04.steps.0.options.A",
+        "D01.steps.0.options.frustrated",
+        "E01.steps.0.options.frustrated"
+      ],
+      "recorded": {
+        "kyung": true,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": true
+      }
+    },
+    {
+      "id": "97ee74287a71",
+      "text": "잘 안될 때는 여러 가지 마음이 들 수 있어요.",
+      "sources": [
+        "A04.steps.0.closing"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "e1d83bae0606",
+      "text": "그때 내 몸은 어떨까요?",
+      "sources": [
+        "A04.steps.1.prompt"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "3583cad08c2a",
+      "text": "주먹에 힘이 들어가요.",
+      "sources": [
+        "A04.steps.1.options.A"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "b66a63397ce6",
+      "text": "얼굴이 뜨거워져요.",
+      "sources": [
+        "A04.steps.1.options.B"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "cc5e467419d6",
+      "text": "숨이 빨라질 수 있어요.",
+      "sources": [
+        "A04.steps.1.options.C"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "1738449e6f93",
+      "text": "몸의 신호는 사람마다 달라요. 내 몸의 신호를 알아차리면 잠깐 멈출 수 있어요.",
+      "sources": [
+        "A04.steps.1.closing"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "d8c27a9ec89c",
+      "text": "종이접기가 자꾸 잘되지 않을 때 어떻게 하면 좋을까요?",
+      "sources": [
+        "A04.steps.2.prompt"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "4193f9f43fa2",
+      "text": "화가 나서 종이를 구겨버려요.",
+      "sources": [
+        "A04.steps.2.options.A"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "255fa4808fdf",
+      "text": "잘되지 않으면 화가 날 수 있어요. 하지만 종이를 구겨버리면 다시 하기 어려워져요. 잠깐 멈추고 마음을 가라앉혀 봐요.",
+      "sources": [
+        "A04.steps.2.options.A.feedback"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "aa757ebdd816",
+      "text": "“난 역시 못해!”라고 생각하며 종이접기를 포기해요.",
+      "sources": [
+        "A04.steps.2.options.B"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "04c85434eb3e",
+      "text": "여러 번 해도 잘되지 않으면 속상할 수 있어요. 하지만 지금 어렵다고 앞으로도 못하는 것은 아니에요. 잠깐 쉬거나 도움을 받아 다시 해볼 수 있어요.",
+      "sources": [
+        "A04.steps.2.options.B.feedback"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "b6ff98bcad39",
+      "text": "잠깐 멈추고 어려운 부분을 보여 주며 도움을 요청해요.",
+      "sources": [
+        "A04.steps.2.options.C"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "59784f988c8a",
+      "text": "잘되지 않아도 포기하지 않고 도움을 요청했군요. 어려운 부분을 알아보고 도움을 받으면 다시 도전할 수 있어요.",
+      "sources": [
+        "A04.steps.2.options.C.feedback"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "c9cf80d44ac4",
+      "text": "잘되지 않을 때는 잠깐 쉬거나 어려운 부분을 물어볼 수 있어요.",
+      "sources": [
+        "A04.steps.2.hint"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "55a8d189feed",
+      "text": "잘 안될 때",
+      "sources": [
+        "A04.steps.3.title"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "258760d7c293",
+      "text": "종이접기가 잘 안될 때 어떻게 하면 좋을까요? 할 순서대로 카드를 놓아 보세요.",
+      "sources": [
+        "A04.steps.3.instruction"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "fef2ca32ea84",
+      "text": "먼저 종이를 내려놓고 잠깐 멈춰요.",
+      "sources": [
+        "A04.steps.3.hint"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "792dceec15dd",
+      "text": "멋져요! 멈추고, 물어보고, 다시 해 봐요.",
+      "sources": [
+        "A04.steps.3.correctFeedback"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "140375354824",
+      "text": "종이를 내려놓고 잠깐 멈춰요.",
+      "sources": [
+        "A04.steps.3.cards.stop"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "1514be360e00",
+      "text": "어려운 부분을 가리키며 선생님이나 친구에게 친절하게 물어봐요.",
+      "sources": [
+        "A04.steps.3.cards.ask"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "27fb7ab04409",
+      "text": "설명을 듣고 다시 해 봐요.",
+      "sources": [
+        "A04.steps.3.cards.retry"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "0f4ca3432eb9",
+      "text": "따라 말해 보아요",
+      "sources": [
+        "A04.steps.4.title"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "3bcd834fa9ac",
+      "text": "“멈춰요–쉬어요–물어봐요”를 따라 말해 보아요. 읽어 보기만 해도 괜찮아요.",
+      "sources": [
+        "A04.steps.4.instruction"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "3e8a0c8af867",
+      "text": "잘 안될 때 기억할 말을 연습했어요! 멈춰요–쉬어요–물어봐요.",
+      "sources": [
+        "A04.steps.4.completionMessage"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "f056c5ebeb05",
+      "text": "멈춰요.",
+      "sources": [
+        "A04.steps.4.phrases.stop"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "16038862e68e",
+      "text": "쉬어요.",
+      "sources": [
+        "A04.steps.4.phrases.rest"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "29ff9f4f7773",
+      "text": "물어봐요.",
+      "sources": [
+        "A04.steps.4.phrases.ask"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "8c0fd9828269",
+      "text": "어려울 때 내 몸의 신호를 알아차리고 잠깐 멈출 수 있어요.",
+      "sources": [
+        "A04.takeaway"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
       "id": "d19422f164ea",
       "text": "쉬는 시간에 친구들이 운동장에서 함께 놀고 있어요.",
       "sources": [
@@ -961,19 +1816,6 @@
       "text": "친구들이 나와 놀기 싫어한다고 생각해서",
       "sources": [
         "B01.steps.1.options.annoyed"
-      ],
-      "recorded": {
-        "kyung": true,
-        "sophie-lane": false,
-        "clova-ndain": false,
-        "lulu-lolipop": true
-      }
-    },
-    {
-      "id": "691ebb7f3743",
-      "text": "짜증나요",
-      "sources": [
-        "B01.steps.1.options.annoyed.emotionLabel"
       ],
       "recorded": {
         "kyung": true,
@@ -1618,6 +2460,398 @@
         "sophie-lane": false,
         "clova-ndain": false,
         "lulu-lolipop": true
+      }
+    },
+    {
+      "id": "fc21faaf7add",
+      "text": "놀이 시간이에요.",
+      "sources": [
+        "B03.situation.0"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "3fcef462ab2b",
+      "text": "친구들과 운동장에서 놀려고 해요.",
+      "sources": [
+        "B03.situation.1"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "cceffad0f9f6",
+      "text": "나는 피구를 하고 싶고, 친구는 줄넘기를 하고 싶어 해요.",
+      "sources": [
+        "B03.situation.2"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "4c6b441563ee",
+      "text": "그런데 놀이 시간이 짧아서 오늘은 한 가지 놀이만 할 수 있어요.",
+      "sources": [
+        "B03.situation.3"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "420326babddf",
+      "text": "나와 친구가 하고 싶은 놀이는 어떤가요?",
+      "sources": [
+        "B03.steps.0.prompt"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "cfe450faafe5",
+      "text": "나와 친구는 서로 다른 놀이를 좋아할 수 있어요. 내 생각도 소중하고 친구의 생각도 소중해요.",
+      "sources": [
+        "B03.steps.0.message"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "1d59454bcd23",
+      "text": "나는 피구를 하고 싶어.",
+      "sources": [
+        "B03.steps.0.lines.0"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "fc0e7531c9f2",
+      "text": "나는 줄넘기를 하고 싶어.",
+      "sources": [
+        "B03.steps.0.lines.1"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "599e116577f3",
+      "text": "나와 친구는 어떤 생각을 하고 있을까요?",
+      "sources": [
+        "B03.steps.1.prompt"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "0c876dec2b6b",
+      "text": "나와 친구는 항상 같은 놀이를 좋아해요.",
+      "sources": [
+        "B03.steps.1.options.A"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "050f9bb8274a",
+      "text": "나와 친구가 늘 같은 놀이를 좋아하지는 않아요. 오늘처럼 하고 싶은 놀이가 다를 수 있어요.",
+      "sources": [
+        "B03.steps.1.options.A.feedback"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "65d8ccf38e19",
+      "text": "나와 친구는 서로 다른 놀이를 좋아할 수 있어요.",
+      "sources": [
+        "B03.steps.1.options.B"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "badf43d8ef48",
+      "text": "맞아요. 나와 친구는 생각이 다를 수 있어요. 내 생각도 소중하고 친구의 생각도 소중해요.",
+      "sources": [
+        "B03.steps.1.options.B.feedback"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "082c1c759c6f",
+      "text": "친구는 내가 좋아하는 놀이를 해야 해요.",
+      "sources": [
+        "B03.steps.1.options.C"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "69185aea5573",
+      "text": "내가 하고 싶은 놀이가 있는 것처럼 친구도 하고 싶은 놀이가 있어요. 친구의 생각도 소중해요.",
+      "sources": [
+        "B03.steps.1.options.C.feedback"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "55f2e9830aaa",
+      "text": "나는 피구, 친구는 줄넘기를 하고 싶어 했어요. 두 사람의 생각은 같았나요?",
+      "sources": [
+        "B03.steps.1.hint"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "ed8c6ed03076",
+      "text": "하고 싶은 놀이가 다를 때",
+      "sources": [
+        "B03.steps.2.title"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "1bfdaa7c6573",
+      "text": "서로 하고 싶은 놀이가 다를 때 어떻게 하면 좋을까요? 할 순서대로 카드를 놓아 보세요.",
+      "sources": [
+        "B03.steps.2.instruction"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "91beca29c909",
+      "text": "먼저 친구가 하고 싶은 놀이를 들어 봐요.",
+      "sources": [
+        "B03.steps.2.hint"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "d95c0b7d671b",
+      "text": "멋져요! 친구의 생각을 듣고, 방법을 생각하고, 함께 정해요.",
+      "sources": [
+        "B03.steps.2.correctFeedback"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "326d9e527c4e",
+      "text": "친구가 하고 싶은 놀이를 들어요.",
+      "sources": [
+        "B03.steps.2.cards.listen"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "727e1f70365e",
+      "text": "두 사람이 원하는 놀이를 모두 할 방법을 생각해요.",
+      "sources": [
+        "B03.steps.2.cards.think"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "b59973c94259",
+      "text": "친구와 이야기하고 함께 정해요.",
+      "sources": [
+        "B03.steps.2.cards.decide"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "dbd71a741a04",
+      "text": "피구",
+      "sources": [
+        "B03.steps.3.options.dodgeball",
+        "B03.steps.3.options.dodgeball"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "95674de841eb",
+      "text": "줄넘기",
+      "sources": [
+        "B03.steps.3.options.jumprope",
+        "B03.steps.3.options.jumprope"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "cb1bd34a271c",
+      "text": "오늘은 어떤 놀이를 할까요?",
+      "sources": [
+        "B03.steps.3.title"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "2d2dc2f67115",
+      "text": "오늘과 다음 놀이 시간에 할 놀이를 정해 보아요.",
+      "sources": [
+        "B03.steps.3.instruction"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "8cb44fa99aa9",
+      "text": "서로 하고 싶은 놀이를 생각했군요! 이제 친구에게 이 방법이 좋은지 물어봐요.",
+      "sources": [
+        "B03.steps.3.completionMessage"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "0c4fea85fe34",
+      "text": "두 놀이를 한 번씩 골라 볼까요? 그러면 나와 친구가 하고 싶은 놀이를 모두 할 수 있어요.",
+      "sources": [
+        "B03.steps.3.retryMessage"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "d90eecdc651e",
+      "text": "나와 친구의 생각은 다를 수 있어요. 서로의 생각을 듣고 함께 정할 수 있어요!",
+      "sources": [
+        "B03.takeaway"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
       }
     },
     {
@@ -2363,6 +3597,396 @@
       }
     },
     {
+      "id": "11b0830ea0c5",
+      "text": "친구가 내 모자를 자꾸 잡아당겨요.",
+      "sources": [
+        "C03.situation.0"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "4320e33b7ff0",
+      "text": "나는 그만했으면 좋겠어요.",
+      "sources": [
+        "C03.situation.1"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "9ad109a22218",
+      "text": "친구가 모자를 잡아당길 때 어떤 기분이 들 수 있을까요?",
+      "sources": [
+        "C03.steps.0.prompt"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "a37107c9f1db",
+      "text": "싫어요.",
+      "sources": [
+        "C03.steps.0.options.A"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "b0374fe525da",
+      "text": "무서워요.",
+      "sources": [
+        "C03.steps.0.options.B"
+      ],
+      "recorded": {
+        "kyung": true,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": true
+      }
+    },
+    {
+      "id": "634b1abcfcf9",
+      "text": "그런 마음이 들 수 있어요. 싫은 마음은 말로 표현해도 괜찮아요.",
+      "sources": [
+        "C03.steps.0.closing"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "fa643c998f4d",
+      "text": "이럴 때 어떻게 하면 좋을까요?",
+      "sources": [
+        "C03.steps.1.prompt"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "48d952298bf8",
+      "text": "나도 친구 옷을 잡아당겨요.",
+      "sources": [
+        "C03.steps.1.options.A"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "10f69cacd0e1",
+      "text": "서로 잡아당기면 다칠 수 있어요. 안전하게 거리를 두고 도움을 요청해요.",
+      "sources": [
+        "C03.steps.1.options.A.feedback"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "0e0001960407",
+      "text": "“그만해 줘.”라고 말하고 계속되면 어른에게 알려요.",
+      "sources": [
+        "C03.steps.1.options.B"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "b336e82e29b9",
+      "text": "그만해 달라고 말할 수 있어요. 계속되면 어른에게 도움을 요청해요.",
+      "sources": [
+        "C03.steps.1.options.B.feedback"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "11fb63fdaf7f",
+      "text": "마음 속으로는 싫어도 친구에게는 말을 하지 않아요.",
+      "sources": [
+        "C03.steps.1.options.C"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "56602525c8b4",
+      "text": "싫어도 말하기 어려울 수 있어요. 하지만 친구는 내 마음을 모를 수 있어요. “그만해 줘.”라고 말해 보세요. 말하기 어렵거나 친구가 계속하면 선생님에게 도움을 요청해도 괜찮아요.",
+      "sources": [
+        "C03.steps.1.options.C.feedback"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "c58c71baa044",
+      "text": "내가 원하지 않는 행동은 멈춰 달라고 말할 수 있어요.",
+      "sources": [
+        "C03.steps.1.hint"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "bf8f2b3b49e6",
+      "text": "싫은 행동을 멈추게 하려면",
+      "sources": [
+        "C03.steps.2.title"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "d7449ba1bacc",
+      "text": "친구가 싫은 행동을 계속할 때 어떻게 하면 좋을까요? 할 순서대로 카드를 놓아 보세요.",
+      "sources": [
+        "C03.steps.2.instruction"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "329c32dd0f77",
+      "text": "먼저 내 마음을 짧게 말해 봐요.",
+      "sources": [
+        "C03.steps.2.hint"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "4ff858a9fe0f",
+      "text": "멋져요! 그만해 달라고 말하고, 멈추지 않으면 피하고, 선생님에게 알려요.",
+      "sources": [
+        "C03.steps.2.correctFeedback"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "1d8de07f659b",
+      "text": "위험하거나 말하기 어려우면 순서를 지키지 않아도 돼요. 바로 안전한 곳으로 가거나 어른에게 알려요.",
+      "sources": [
+        "C03.steps.2.safetyCaption"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "55eb2442bd0f",
+      "text": "“그만해 줘.”라고 말해요.",
+      "sources": [
+        "C03.steps.2.cards.say"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "37d7d3b79d56",
+      "text": "멈추지 않으면 다른 곳으로 가요.",
+      "sources": [
+        "C03.steps.2.cards.away"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "89fc66d50544",
+      "text": "가까운 선생님에게 알려요.",
+      "sources": [
+        "C03.steps.2.cards.teacher"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "38f8f39e5e88",
+      "text": "알맞은 말을 골라 보아요",
+      "sources": [
+        "C03.steps.3.title"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "d5a5546322ac",
+      "text": "친구가 모자를 계속 잡아당겨요. 이럴 때 할 수 있는 말을 골라 따라 말해 보아요.",
+      "sources": [
+        "C03.steps.3.instruction"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "cb1a32ff98a2",
+      "text": "싫은 행동에는 그만해 달라고 말하고, 도움을 요청할 수 있어요!",
+      "sources": [
+        "C03.steps.3.completionMessage"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "ae0b272fd161",
+      "text": "그만해 줘.",
+      "sources": [
+        "C03.steps.3.phrases.stop"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "90c72917e3eb",
+      "text": "싫은 행동은 그만해 달라고 말할 수 있어요.",
+      "sources": [
+        "C03.steps.3.phrases.stop.feedback"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "df2626777306",
+      "text": "선생님, 도와주세요.",
+      "sources": [
+        "C03.steps.3.phrases.help"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "e97df99e405e",
+      "text": "말하기 어렵거나 친구가 계속하면 선생님에게 도움을 요청해요.",
+      "sources": [
+        "C03.steps.3.phrases.help.feedback"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "c9b278789928",
+      "text": "싫은 행동에는 그만해 달라고 말할 수 있어요. 도움을 요청해도 괜찮아요.",
+      "sources": [
+        "C03.takeaway"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
       "id": "5f75746e18d4",
       "text": "급식실에서 줄을 서 있어요.",
       "sources": [
@@ -2396,20 +4020,6 @@
       ],
       "recorded": {
         "kyung": false,
-        "sophie-lane": false,
-        "clova-ndain": false,
-        "lulu-lolipop": true
-      }
-    },
-    {
-      "id": "7628854fc961",
-      "text": "답답해요",
-      "sources": [
-        "D01.steps.0.options.frustrated",
-        "E01.steps.0.options.frustrated"
-      ],
-      "recorded": {
-        "kyung": true,
         "sophie-lane": false,
         "clova-ndain": false,
         "lulu-lolipop": true
@@ -3002,6 +4612,385 @@
       }
     },
     {
+      "id": "8b3d611cde6d",
+      "text": "수학 시간이에요.",
+      "sources": [
+        "D02.situation.0"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "e229e80e63c5",
+      "text": "수학 문제를 풀고 있는데 어떻게 해야 할지 모르겠어요.",
+      "sources": [
+        "D02.situation.1"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "f23c9d59e71b",
+      "text": "계속 생각하려니 머리도 아프고 집중도 잘되지 않아요.",
+      "sources": [
+        "D02.situation.2"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "3d4de8f259e1",
+      "text": "잠깐 쉬고 싶어요.",
+      "sources": [
+        "D02.situation.3",
+        "D02.steps.0.options.A"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "5b0a892ff236",
+      "text": "이럴 때 나는 어떤 마음이 들까요?",
+      "sources": [
+        "D02.steps.0.prompt"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "898bfff8ce50",
+      "text": "도움받고 싶어요.",
+      "sources": [
+        "D02.steps.0.options.B"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "d655a4035e87",
+      "text": "그만하고 싶어요.",
+      "sources": [
+        "D02.steps.0.options.C"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "deb915a24b05",
+      "text": "수학 문제가 어렵거나 자꾸 틀리면 속상하고 지칠 수 있어요. 그럴 때 내 마음을 알아차리고 어떻게 하면 좋을지 생각해 봐요.",
+      "sources": [
+        "D02.steps.0.closing"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "22c50b153a97",
+      "text": "수학 문제가 어려워 잠깐 쉬고 싶을 때 어떻게 하면 좋을까요?",
+      "sources": [
+        "D02.steps.1.prompt"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "d10ed68343bc",
+      "text": "선생님에게 “잠깐 쉬어도 돼요?”라고 여쭤봐요.",
+      "sources": [
+        "D02.steps.1.options.A",
+        "D02.steps.2.cards.ask"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "9afd5d78dcf9",
+      "text": "쉬고 싶은 마음을 솔직하게 선생님에게 잘 표현했어요. 선생님과 이야기한 뒤 잠깐 쉬고 다시 문제를 풀어볼 수 있어요.",
+      "sources": [
+        "D02.steps.1.options.A.feedback"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "3d5b095ddc06",
+      "text": "아무 말 없이 책상에 엎드려 있어요.",
+      "sources": [
+        "D02.steps.1.options.B"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "6ef1663c2a57",
+      "text": "수학 문제가 어려우면 쉬고 싶을 수 있어요. 하지만 선생님은 왜 엎드려 있는지 모를 수 있어요. “잠깐 쉬어도 돼요?”라고 여쭤보면 어떨까요?",
+      "sources": [
+        "D02.steps.1.options.B.feedback"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "0f6eaeec7b22",
+      "text": "수학 문제를 풀지 않고 옆 친구에게 계속 말을 걸어요.",
+      "sources": [
+        "D02.steps.1.options.C"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "ad72d16aeed2",
+      "text": "수학 공부가 힘들면 친구와 이야기하고 싶을 수 있어요. 하지만 친구가 문제를 푸는 데 방해가 될 수 있어요. 쉬고 싶다면 선생님에게 말씀드려 봐요.",
+      "sources": [
+        "D02.steps.1.options.C.feedback"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "039b0f8b58b3",
+      "text": "수학 공부가 힘들 때는 선생님에게 잠깐 쉬어도 되는지 여쭤볼 수 있어요.",
+      "sources": [
+        "D02.steps.1.hint"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "3f9d47b55397",
+      "text": "잠깐 쉬고 다시 해요",
+      "sources": [
+        "D02.steps.2.title"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "c9bfc2ae1f2f",
+      "text": "잠깐 쉬고 싶을 때 어떻게 하면 좋을까요? 할 순서대로 카드를 놓아 보세요.",
+      "sources": [
+        "D02.steps.2.instruction"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "da8f9d42cd7e",
+      "text": "쉬기 전에 먼저 선생님에게 여쭤봐요.",
+      "sources": [
+        "D02.steps.2.hint"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "050f02c27098",
+      "text": "멋져요! 여쭤보고, 정해진 곳에서 쉬고, 다시 해 봐요.",
+      "sources": [
+        "D02.steps.2.correctFeedback"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "5da0edce6404",
+      "text": "선생님과 이야기한 뒤 정해진 곳에서 잠깐 쉬어요.",
+      "sources": [
+        "D02.steps.2.cards.rest"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "9e7e681a578b",
+      "text": "휴식을 마치고 다시 해봐요.",
+      "sources": [
+        "D02.steps.2.cards.back"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "d4e45c795b1c",
+      "text": "내 마음을 말해 보아요!",
+      "sources": [
+        "D02.steps.3.title"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "9b2f0d933533",
+      "text": "힘들거나 어려울 때 내 마음을 말해 보아요! 하나를 골라 따라 말해 보아요.",
+      "sources": [
+        "D02.steps.3.instruction"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "4e35ee6b1193",
+      "text": "힘들 때 내 마음을 말로 표현했어요. 잠깐 쉬거나 도움을 받고 다시 도전할 수 있어요!",
+      "sources": [
+        "D02.steps.3.completionMessage"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "27b3c35c35ca",
+      "text": "선생님, 잠깐 쉬어도 돼요?",
+      "sources": [
+        "D02.steps.3.phrases.rest"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "0571f58f99ab",
+      "text": "조금 쉬었다가 다시 해볼게요.",
+      "sources": [
+        "D02.steps.3.phrases.again"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "64db98a82ab2",
+      "text": "이 문제가 어려워요. 도와주세요.",
+      "sources": [
+        "D02.steps.3.phrases.help"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "03e20df278a2",
+      "text": "힘들거나 어려울 때는 내 마음을 말해도 괜찮아요. 잠깐 쉬거나 도움을 받고 다시 도전해 봐요!",
+      "sources": [
+        "D02.takeaway"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
       "id": "55b398f9cfa1",
       "text": "선생님이 수업 내용을 설명하고 있어요.",
       "sources": [
@@ -3098,20 +5087,8 @@
       "id": "eb1f9a4af84f",
       "text": "아쉬워요",
       "sources": [
-        "E01.steps.0.options.disappointed"
-      ],
-      "recorded": {
-        "kyung": false,
-        "sophie-lane": false,
-        "clova-ndain": false,
-        "lulu-lolipop": true
-      }
-    },
-    {
-      "id": "db585874cabc",
-      "text": "괜찮아요",
-      "sources": [
-        "E01.steps.0.options.okay"
+        "E01.steps.0.options.disappointed",
+        "E04.steps.0.options.A"
       ],
       "recorded": {
         "kyung": false,
@@ -3405,6 +5382,916 @@
         "sophie-lane": false,
         "clova-ndain": false,
         "lulu-lolipop": true
+      }
+    },
+    {
+      "id": "b4efa5c140e8",
+      "text": "내일 학교에 가져갈 공책과 필통이 있어요.",
+      "sources": [
+        "E02.situation.0"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "7af600380666",
+      "text": "그림 준비물 목록을 보고 가방을 챙기려고 해요.",
+      "sources": [
+        "E02.situation.1"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "8b54a7821051",
+      "text": "무엇을 먼저 확인하면 좋을까요?",
+      "sources": [
+        "E02.steps.0.prompt"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "da6a1c345792",
+      "text": "준비물 그림 목록",
+      "sources": [
+        "E02.steps.0.options.A"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "effcd75d36f0",
+      "text": "목록을 보면 무엇을 챙길지 알 수 있어요.",
+      "sources": [
+        "E02.steps.0.options.A.feedback"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "39a774a6a5e3",
+      "text": "가방에 보이는 물건",
+      "sources": [
+        "E02.steps.0.options.B"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "052f34dcc2a7",
+      "text": "눈에 보이는 물건부터 떠올릴 수도 있어요.",
+      "sources": [
+        "E02.steps.0.options.B.feedback"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "3d20e3051045",
+      "text": "잘 모르겠어도 괜찮아요. 함께 알아봐요.",
+      "sources": [
+        "E02.steps.0.options.C.feedback"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "712fb50bb0d8",
+      "text": "무엇부터 볼지 생각해 보았어요. 준비물 그림 목록을 보면 챙길 물건을 알 수 있어요.",
+      "sources": [
+        "E02.steps.0.closing"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "b5f3b735f863",
+      "text": "가방을 챙길 때 어떻게 하면 좋을까요?",
+      "sources": [
+        "E02.steps.1.prompt"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "a88d875fecc0",
+      "text": "그림 목록에서 챙길 물건을 확인해요.",
+      "sources": [
+        "E02.steps.1.options.A"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "868d29cfbd92",
+      "text": "목록을 먼저 봤어요. 필요한 물건을 찾아 넣을 수 있어요.",
+      "sources": [
+        "E02.steps.1.options.A.feedback"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "24bdbf96b2c7",
+      "text": "눈에 보이는 물건을 모두 가방에 넣어요.",
+      "sources": [
+        "E02.steps.1.options.B"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "5e638bdbff62",
+      "text": "모든 물건보다 목록에 있는 준비물을 찾아요.",
+      "sources": [
+        "E02.steps.1.options.B.feedback"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "8746fcb9fc74",
+      "text": "준비물을 보지 않고 가방을 닫아요.",
+      "sources": [
+        "E02.steps.1.options.C"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "39734d2dc499",
+      "text": "가방을 닫기 전에 필요한 물건이 있는지 확인해요.",
+      "sources": [
+        "E02.steps.1.options.C.feedback"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "1cc82a82619c",
+      "text": "필요한 물건을 알려 주는 그림을 먼저 살펴봐요.",
+      "sources": [
+        "E02.steps.1.hint"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "63c0953948e9",
+      "text": "가방을 챙기는 순서",
+      "sources": [
+        "E02.steps.2.title"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "b50a1fc93d4a",
+      "text": "가방을 챙길 때 어떻게 하면 좋을까요? 할 순서대로 카드를 놓아 보세요.",
+      "sources": [
+        "E02.steps.2.instruction"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "f180fac990db",
+      "text": "무엇을 챙길지 먼저 알아야 해요. 처음에는 무엇을 볼까요?",
+      "sources": [
+        "E02.steps.2.hint"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "7b606d9cf18c",
+      "text": "멋져요! 목록을 보고, 넣고, 다시 확인해요.",
+      "sources": [
+        "E02.steps.2.correctFeedback"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "df93c399213f",
+      "text": "그림 준비물 목록을 봐요.",
+      "sources": [
+        "E02.steps.2.cards.look"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "9f3a21cfaf3c",
+      "text": "목록에 있는 물건을 가방에 넣어요.",
+      "sources": [
+        "E02.steps.2.cards.put"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "20755f71041a",
+      "text": "목록과 가방 속 물건을 확인해요.",
+      "sources": [
+        "E02.steps.2.cards.check"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "4edc690a49cc",
+      "text": "준비물을 찾아요",
+      "sources": [
+        "E02.steps.3.title"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "5173b1e7eab4",
+      "text": "준비물 그림에서 공책과 필통을 찾아 눌러 보아요.",
+      "sources": [
+        "E02.steps.3.instruction"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "13504adc3cc7",
+      "text": "공책과 필통을 모두 찾았어요! 목록을 보며 하나씩 챙길 수 있어요.",
+      "sources": [
+        "E02.steps.3.completionMessage"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "06bbecd00d09",
+      "text": "공책",
+      "sources": [
+        "E02.steps.3.items.notebook"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "ff090ea322b6",
+      "text": "공책을 찾았어요!",
+      "sources": [
+        "E02.steps.3.items.notebook.feedback"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "021fa82ce129",
+      "text": "장난감 자동차",
+      "sources": [
+        "E02.steps.3.items.car"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "136d6423060b",
+      "text": "장난감 자동차는 이번 준비물 목록에 없어요.",
+      "sources": [
+        "E02.steps.3.items.car.feedback"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "e47e18551c74",
+      "text": "필통",
+      "sources": [
+        "E02.steps.3.items.pencilcase"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "f71949922255",
+      "text": "필통을 찾았어요!",
+      "sources": [
+        "E02.steps.3.items.pencilcase.feedback"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "396159745e20",
+      "text": "공",
+      "sources": [
+        "E02.steps.3.items.ball"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "5e8392aae9c4",
+      "text": "공은 이번 준비물 목록에 없어요.",
+      "sources": [
+        "E02.steps.3.items.ball.feedback"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "8cbae77b051c",
+      "text": "과자",
+      "sources": [
+        "E02.steps.3.items.snack"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "6da884f0fc52",
+      "text": "과자는 이번 준비물 목록에 없어요.",
+      "sources": [
+        "E02.steps.3.items.snack.feedback"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "50226d1c3df4",
+      "text": "한 번에 다 하지 않아도 돼요. 하나씩 확인하고 챙겨요.",
+      "sources": [
+        "E02.takeaway"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "d1f4cb35d94b",
+      "text": "거실에서 블록 놀이를 하고 있어요.",
+      "sources": [
+        "E04.situation.0"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "66c5266575a3",
+      "text": "이제 저녁을 먹을 시간이 되었어요.",
+      "sources": [
+        "E04.situation.1"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "c028fa563906",
+      "text": "그런데 바닥에 블록이 남아 있어요.",
+      "sources": [
+        "E04.situation.2"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "30a8349e5320",
+      "text": "놀이를 더 하고 싶을 때 어떤 마음이 들까요?",
+      "sources": [
+        "E04.steps.0.prompt"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "ad370ea6ae0e",
+      "text": "놀이를 더 하고 싶은 마음이 들 수 있어요. 다음 활동을 준비하는 방법을 생각해 봐요.",
+      "sources": [
+        "E04.steps.0.closing"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "8c049c6e0795",
+      "text": "저녁 먹을 시간이에요. 어떻게 하면 좋을까요?",
+      "sources": [
+        "E04.steps.1.prompt"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "b4da13212221",
+      "text": "블록을 그대로 두어요.",
+      "sources": [
+        "E04.steps.1.options.A"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "08e32bfb294e",
+      "text": "바닥에 두면 밟을 수 있어요. 블록 상자에 넣어요.",
+      "sources": [
+        "E04.steps.1.options.A.feedback"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "c2c68102f495",
+      "text": "블록을 소파 밑으로 밀어 넣어요.",
+      "sources": [
+        "E04.steps.1.options.B"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "81191104a220",
+      "text": "보이지 않는 곳보다 정해진 상자에 정리해요.",
+      "sources": [
+        "E04.steps.1.options.B.feedback"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "3d3cca6240c7",
+      "text": "블록을 정리하고 손을 씻으러 가요.",
+      "sources": [
+        "E04.steps.1.options.C"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "4bd21d242ef2",
+      "text": "쓴 물건을 정리했어요. 이제 저녁을 먹을 준비가 되었어요.",
+      "sources": [
+        "E04.steps.1.options.C.feedback"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "a7838145cc6b",
+      "text": "다음 일을 하기 전에 내가 쓴 물건을 정리해요.",
+      "sources": [
+        "E04.steps.1.hint"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "a5983bad390b",
+      "text": "다음 활동을 준비하는 순서",
+      "sources": [
+        "E04.steps.2.title"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "61f7206b9906",
+      "text": "놀이를 마치고 저녁을 먹으려면 어떻게 하면 좋을까요? 할 순서대로 카드를 놓아 보세요.",
+      "sources": [
+        "E04.steps.2.instruction"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "51051dbce07d",
+      "text": "정리하려면 먼저 놀이를 멈춰야 해요.",
+      "sources": [
+        "E04.steps.2.hint"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "d99df0033a9a",
+      "text": "멋져요! 놀이를 멈추고, 정리하고, 손을 씻으러 가요.",
+      "sources": [
+        "E04.steps.2.correctFeedback"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "4b8946cfd6cc",
+      "text": "블록 놀이를 잠깐 멈춰요.",
+      "sources": [
+        "E04.steps.2.cards.pause"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "686d7ac9dd02",
+      "text": "블록을 정해진 상자에 넣어요.",
+      "sources": [
+        "E04.steps.2.cards.box"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "4f0c2c1e5bc3",
+      "text": "손을 씻고 식탁으로 가요.",
+      "sources": [
+        "E04.steps.2.cards.wash"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "c1c74f15f376",
+      "text": "다음에 할 일",
+      "sources": [
+        "E04.steps.3.title"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "fe371cdc3adf",
+      "text": "블록을 정리했어요. 이제 해야 할 일을 그림 카드에서 골라 보아요.",
+      "sources": [
+        "E04.steps.3.instruction"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "e64fa1be8f0d",
+      "text": "손 씻기와 식탁에 앉기를 골랐어요! 차근차근 다음 일을 준비했어요.",
+      "sources": [
+        "E04.steps.3.completionMessage"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "25dc94069dde",
+      "text": "손 씻기",
+      "sources": [
+        "E04.steps.3.items.wash"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "908c4baa1279",
+      "text": "손을 씻으면 깨끗한 손으로 밥을 먹을 수 있어요.",
+      "sources": [
+        "E04.steps.3.items.wash.feedback"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "646101660b52",
+      "text": "블록 다시 꺼내기",
+      "sources": [
+        "E04.steps.3.items.blocks"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "e35461dbd84b",
+      "text": "블록 놀이는 저녁을 먹은 뒤에 다시 할 수 있어요.",
+      "sources": [
+        "E04.steps.3.items.blocks.feedback"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "1e845b36982d",
+      "text": "식탁에 앉기",
+      "sources": [
+        "E04.steps.3.items.table"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "392c243568c2",
+      "text": "식탁에 앉아 가족과 함께 저녁을 먹어요.",
+      "sources": [
+        "E04.steps.3.items.table.feedback"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "f1726ba0e36c",
+      "text": "텔레비전 보기",
+      "sources": [
+        "E04.steps.3.items.tv"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "2d4f08828602",
+      "text": "지금은 저녁 먹을 시간이에요. 텔레비전은 나중에 볼 수 있어요.",
+      "sources": [
+        "E04.steps.3.items.tv.feedback"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
+      }
+    },
+    {
+      "id": "c72723d4f925",
+      "text": "아쉬워도 차근차근 다음 일을 준비할 수 있어요.",
+      "sources": [
+        "E04.takeaway"
+      ],
+      "recorded": {
+        "kyung": false,
+        "sophie-lane": false,
+        "clova-ndain": false,
+        "lulu-lolipop": false
       }
     }
   ]

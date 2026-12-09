@@ -1,8 +1,9 @@
 import { expect, test } from '@playwright/test'
 import { readFileSync } from 'node:fs'
+import { isPendingSource } from '../unit/pendingNarration'
 
 const inventory = JSON.parse(readFileSync('content-source/narration/inventory.json', 'utf8')) as {
-  clips: Array<{ text: string }>
+  clips: Array<{ text: string; sources: string[] }>
 }
 const gameCopy = JSON.parse(readFileSync('content/game-copy.json', 'utf8')) as {
   completionCheer: string
@@ -31,11 +32,14 @@ test('every current narration clip decodes offline and the new cheer plays', asy
   })
   const urls = [
     ...new Set(
-      inventory.clips.map((phrase) => {
-        const clip = recording.clips.find((entry) => key(entry.text) === key(phrase.text))
-        expect(clip, phrase.text).toBeDefined()
-        return clip!.url
-      }),
+      inventory.clips
+        // Sentences used only by the stories awaiting recording are read by the device voice.
+        .filter((phrase) => !phrase.sources.every(isPendingSource))
+        .map((phrase) => {
+          const clip = recording.clips.find((entry) => key(entry.text) === key(phrase.text))
+          expect(clip, phrase.text).toBeDefined()
+          return clip!.url
+        }),
     ),
   ]
   const cheer = recording.clips.find((clip) => clip.text === gameCopy.completionCheer)

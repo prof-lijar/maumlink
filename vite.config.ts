@@ -7,6 +7,7 @@ import { validateBehaviorContent } from './scripts/validate-behavior-content.ts'
 import { formatReport, validateAll } from './scripts/validate-core.ts'
 import { NARRATION_VOICES, resolveNarrationVoice } from './src/services/narration/voices.ts'
 import { loadVoiceEnv, voiceDevServer } from './scripts/voice-dev-server.ts'
+import { artFiles } from './scripts/art-files.ts'
 
 const root = fileURLToPath(new URL('.', import.meta.url))
 // Voice API keys and VITE_VOICE_API_BASE for local work come from .env.dev (see .env.dev.example).
@@ -88,6 +89,8 @@ export default defineConfig(({ mode }) => ({
       '@content': fileURLToPath(new URL('./content', import.meta.url)),
     },
   },
+  // Screens only reference story pictures that exist in public/img/v3 (see scripts/art-files.ts).
+  define: { __ART_FILES__: JSON.stringify(artFiles(root)) },
   build: {
     target: 'es2020',
   },

@@ -4,7 +4,7 @@
  * (sprites: <id>-400/-800.webp with alpha; scenes: <id>-800/-1600.webp + <id>.png).
  * Nothing is fetched from outside the app bundle at runtime.
  */
-import type { DomainId } from '@/content/episodeIndex'
+import { episodes, getEpisode, type DomainId } from '@/content/episodeIndex'
 import type { AvatarId } from '@/services/profile'
 
 const V3 = '/img/v3'
@@ -74,14 +74,28 @@ export const mapPlaces: Record<DomainId, { image: string; height: number; wide: 
   E: { image: sprite('place-manage', 800), height: 150, wide: false },
 }
 
-const episodeIds = ['A01', 'B01', 'C01', 'D01', 'E01'] as const
+/**
+ * Story pictures are optional: the 2026-12-08 stories ship before their illustrations. Only
+ * files that exist in public/img/v3 at build time are referenced (`__ART_FILES__`, see
+ * scripts/art-files.ts), so a missing picture is simply not shown instead of rendering broken.
+ */
+const artFiles = new Set(typeof __ART_FILES__ === 'undefined' ? [] : __ART_FILES__)
+const hasArt = (id: string, width: number) => artFiles.has(`${id}-${width}.webp`)
+const episodeIds = episodes.map((episode) => episode.id)
 
-/** Small same-style object pictures for the episode list and completion rows. */
+/**
+ * Small same-style object pictures for the episode list and dialogs. A story has one only
+ * once `thumb-<ID>` exists; until then the list shows the story's symbol.
+ */
 export const episodeThumb: Record<string, string> = Object.fromEntries(
-  episodeIds.map((id) => [id, sprite(`thumb-${id}`)]),
+  episodeIds.filter((id) => hasArt(`thumb-${id}`, 400)).map((id) => [id, sprite(`thumb-${id}`)]),
 )
 
-/** The scene picture (1536 × 1024 renders) shown above the situation text. */
+/**
+ * The scene picture (1536 × 1024 renders) shown above the situation text. A story's own
+ * `scene-<ID>` file wins; otherwise the named picture below. (Until 2026-12-09 five newer
+ * stories shared these pictures; they told the same situations and were taken out.)
+ */
 const sceneIds: Record<string, string> = {
   A01: 'scene-self-presentation-teasing',
   B01: 'scene-social-playground',
@@ -89,11 +103,21 @@ const sceneIds: Record<string, string> = {
   D01: 'scene-mind-lunch-line',
   E01: 'scene-E01-urge',
 }
+const sceneNames: Record<string, string> = Object.fromEntries(
+  episodeIds.flatMap((id) => {
+    const name = hasArt(`scene-${id}`, 800) ? `scene-${id}` : sceneIds[id]
+    return name && hasArt(name, 800) ? [[id, name]] : []
+  }),
+)
+/** Absent for a story whose picture does not exist yet. */
 export const sceneArt: Record<string, string> = Object.fromEntries(
-  episodeIds.map((id) => [id, scene(sceneIds[id] ?? `scene-${id}`)]),
+  Object.entries(sceneNames).map(([id, name]) => [id, scene(name)]),
 )
 export const sceneArtLarge: Record<string, string> = Object.fromEntries(
-  episodeIds.map((id) => [id, scene(sceneIds[id] ?? `scene-${id}`, 1600)]),
+  Object.entries(sceneNames).map(([id, name]) => [
+    id,
+    scene(name, hasArt(name, 1600) ? 1600 : 800),
+  ]),
 )
 /** Extra cuts for stories whose source asks for several panels (first panel is `sceneArt`). */
 export const scenePanels: Record<string, string[]> = {
@@ -121,8 +145,16 @@ const tileTint: Record<DomainId, string> = {
   D: '#fde8ef',
   E: '#fff8d9',
 }
-/** List tiles: the episode's thumbnail on a tint for its place. */
+/** List tiles: the episode's thumbnail (or its symbol until one exists) on its area's tint. */
 export const episodeTile = (id: string): EpisodeTile => ({
   image: episodeThumb[id],
+  glyph: getEpisode(id)?.symbol,
   background: tileTint[id[0] as DomainId] ?? '#fff1e4',
 })
+
+/**
+ * Picture for a mission card (그림 카드 고르기, 번갈아 정하기): `card-<episode>-<item id>`,
+ * e.g. `card-E02-notebook`. Undefined until the file exists; the card then shows its symbol.
+ */
+export const cardArt = (episodeId: string, itemId: string): string | undefined =>
+  hasArt(`card-${episodeId}-${itemId}`, 400) ? sprite(`card-${episodeId}-${itemId}`) : undefined

@@ -38,6 +38,8 @@ const ReflectStep = z.object({
     .optional(),
   closingTitle: z.string().min(1).optional(),
   closing: z.string().min(1),
+  /** Pick as many as apply (e.g. 몸의 변화). Still ungraded. */
+  multiSelect: z.boolean().optional(),
 })
 /** Graded pick: wrong options explain the outcome and the child may choose again. */
 const ChoiceStep = z.object({
@@ -47,10 +49,14 @@ const ChoiceStep = z.object({
   options: z.array(Option).min(2),
   acceptedIds: z.array(Id).min(1),
   hint: z.string().min(1).optional(),
+  /** Shown after a good choice when several choices are good (e.g. "다른 방법도 좋아요"). */
+  solvedNote: z.string().min(1).optional(),
 })
 const DialogueStep = z.object({
   kind: z.literal('dialogue'),
   label: z.string().min(1),
+  /** Question shown as the heading; defaults to the label. */
+  prompt: z.string().min(1).optional(),
   lines: z.array(Line).min(1),
   message: z.string().min(1),
 })
@@ -67,6 +73,11 @@ const SequenceStep = z.object({
   correctFeedback: z.string().min(1),
   retryFeedback: z.string().min(1),
   hint: z.string().min(1),
+  /**
+   * Shown with the cards so the order is never read as a rule for danger, e.g. "위험하거나
+   * 무서우면 순서와 상관없이 바로 어른에게 알려요." (사회정서 12편 요청서).
+   */
+  safetyCaption: z.string().min(1).optional(),
 })
 /**
  * 감정과 신체 반응 연결하기: tap a feeling, then a body signal. Any pair is accepted and
@@ -130,6 +141,78 @@ const ConversationStep = z.object({
   skippable: z.boolean().optional(),
   ...conversationShape,
 })
+/**
+ * 말 고르기·따라 말하기 (사회정서 12편 상황별 미션). `pick`: choose one phrase — every phrase
+ * is accepted — then practise it. `say`: practise all phrases. Listening is optional and
+ * reading is enough to finish; nothing is recorded or graded.
+ */
+const PhrasePracticeStep = z.object({
+  kind: z.literal('phrase_practice'),
+  skippable: z.boolean().optional(),
+  label: z.string().min(1),
+  title: z.string().min(1),
+  instruction: z.string().min(1),
+  mode: z.enum(['pick', 'say']),
+  phrases: z
+    .array(
+      z.object({
+        id: Id,
+        /** The choice text (and the sentence to say, unless `say` or `guide` is given). */
+        text: z.string().min(1),
+        /** Sentence to say aloud when it differs from the choice text. */
+        say: z.string().min(1).optional(),
+        /** What to do, for practices that are not sentences (e.g. 숨 고르기). */
+        guide: z.string().min(1).optional(),
+        feedback: z.string().min(1).optional(),
+        /** Overrides the mission's listener for this phrase. */
+        listener: z.string().min(1).optional(),
+      }),
+    )
+    .min(1),
+  /** Who would hear it, shown beside the sentence ("친구에게", "선생님께"). */
+  listener: z.string().min(1).optional(),
+  enableAudio: z.boolean(),
+  completionMessage: z.string().min(1),
+})
+/**
+ * 그림 카드 고르기: tap the cards that fit (e.g. 준비물 찾기). Other cards explain why they are
+ * not needed now and stay unselected. A card shows `card-<episode>-<id>` art once that file
+ * exists (see devkitAssets), otherwise its `symbol`.
+ */
+const PicturePickStep = z.object({
+  kind: z.literal('picture_pick'),
+  skippable: z.boolean().optional(),
+  label: z.string().min(1),
+  title: z.string().min(1),
+  instruction: z.string().min(1),
+  items: z
+    .array(
+      z.object({
+        id: Id,
+        text: z.string().min(1),
+        symbol: z.string().min(1),
+        target: z.boolean(),
+        feedback: z.string().min(1),
+      }),
+    )
+    .min(2),
+  completionMessage: z.string().min(1),
+})
+/**
+ * 번갈아 정하기: pick an option for each slot (오늘 / 다음 놀이 시간). Using every option once
+ * shows the completion message; otherwise a gentle retry message.
+ */
+const TurnPlanStep = z.object({
+  kind: z.literal('turn_plan'),
+  skippable: z.boolean().optional(),
+  label: z.string().min(1),
+  title: z.string().min(1),
+  instruction: z.string().min(1),
+  slots: z.array(z.object({ id: Id, label: z.string().min(1) })).min(2),
+  options: z.array(z.object({ id: Id, text: z.string().min(1), symbol: z.string().min(1) })).min(2),
+  completionMessage: z.string().min(1),
+  retryMessage: z.string().min(1),
+})
 const NoteStep = z.object({
   kind: z.literal('note'),
   label: z.string().min(1),
@@ -146,6 +229,9 @@ export const EpisodeStepSchema = z.discriminatedUnion('kind', [
   EmotionBodyMatchStep,
   ExpressionChoiceStep,
   ConversationStep,
+  PhrasePracticeStep,
+  PicturePickStep,
+  TurnPlanStep,
 ])
 export type EpisodeStep = z.infer<typeof EpisodeStepSchema>
 export type ReflectStepData = z.infer<typeof ReflectStep>
@@ -153,6 +239,9 @@ export type SequenceMissionData = z.infer<typeof SequenceStep>
 export type ConversationStepData = z.infer<typeof ConversationStep>
 export type EmotionBodyMissionData = z.infer<typeof EmotionBodyMatchStep>
 export type ExpressionChoiceMissionData = z.infer<typeof ExpressionChoiceStep>
+export type PhrasePracticeMissionData = z.infer<typeof PhrasePracticeStep>
+export type PicturePickMissionData = z.infer<typeof PicturePickStep>
+export type TurnPlanMissionData = z.infer<typeof TurnPlanStep>
 
 export const StepEpisodeSchema = z
   .object({
@@ -191,8 +280,30 @@ export const StepEpisodeSchema = z
       }
       if (step.kind === 'reflect' && step.selectionSummary) {
         const source = step.selectionSummary.fromStep
-        if (source >= index || episode.steps[source]?.kind !== 'reflect')
+        const from = episode.steps[source]
+        if (source >= index || from?.kind !== 'reflect')
           issue('Selection summary must reference an earlier reflection step')
+        // The summary sentence names one pick, so neither end may be a pick-several step.
+        else if (from.multiSelect || step.multiSelect)
+          issue('Selection summary cannot be used with a multi-select step')
+      }
+      if (step.kind === 'phrase_practice') {
+        const ids = step.phrases.map((phrase) => phrase.id)
+        if (new Set(ids).size !== ids.length) issue('Phrase IDs must be unique')
+        if (step.mode === 'pick' && ids.length < 2) issue('A pick needs at least two phrases')
+      }
+      if (step.kind === 'picture_pick') {
+        const ids = step.items.map((item) => item.id)
+        if (new Set(ids).size !== ids.length) issue('Picture IDs must be unique')
+        if (!step.items.some((item) => item.target)) issue('Mark at least one picture as a target')
+      }
+      if (step.kind === 'turn_plan') {
+        if (new Set(step.slots.map((s) => s.id)).size !== step.slots.length)
+          issue('Slot IDs must be unique')
+        if (new Set(step.options.map((o) => o.id)).size !== step.options.length)
+          issue('Option IDs must be unique')
+        if (step.slots.length !== step.options.length)
+          issue('Each option is used once, so slots and options must match in number')
       }
       if (step.kind === 'conversation') conversationIssues(step).forEach(issue)
       if (
