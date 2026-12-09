@@ -4,8 +4,8 @@
 
 - 계정·서버·분석 없이 기기 안에서만 동작하는 오프라인 우선 웹앱(PWA)이며, 같은 빌드를 Android 앱으로도 묶습니다.
 - 점수·시간 제한·별점이 없습니다. 실수에 수치심을 주지 않고, 쉬기·도움 요청·거절·위험할 때 바로 알리기를 좋은 행동으로 다룹니다.
-- 내용은 교육자 콘텐츠설계서 5편(자기 인식·관계 인식·관계 관리·마음건강관리·자기관리)뿐이며, 상황·감정·이유·행동·피드백·마무리 문구를 원문 그대로 씁니다. 화면 구성과 미션 흐름은 `paintedblue/Maumlink2`의 설계를 참고했습니다.
-- 그림은 모두 Codex CLI로 한 번 생성한 같은 그림체의 카툰 삽화(캐릭터 4명, 안내 강아지, 마을 지도, 영역 장소 5곳, 이야기 장면 6장, 목록 그림 5장, 감정 얼굴 17장)이고, 문제와 보기는 한국어 음성으로 읽어 줍니다.
+- 이야기는 12편입니다. 교육자 콘텐츠설계서 5편(자기 인식·관계 인식·관계 관리·마음건강관리·자기관리)은 상황·감정·이유·행동·피드백·마무리 문구를 원문 그대로 씁니다. 2026-12-08에 사회정서 이야기를 같은 지도에 더했고, 설계서 5편과 상황이 겹치는 5편은 2026-12-09에 빼서 7편이 남았습니다. 7편의 문장은 요청서 기반 초안이며 교육자 검토 전입니다. 화면 구성과 미션 흐름은 `paintedblue/Maumlink2`의 설계를 참고했습니다.
+- 그림은 모두 Codex CLI로 한 번 생성한 같은 그림체의 카툰 삽화(캐릭터 4명, 안내 강아지, 마을 지도, 영역 장소 5곳, 이야기 장면 6장, 목록 그림 5장, 감정 얼굴 17장)이고, 문제와 보기는 한국어 음성으로 읽어 줍니다. 사회정서 7편의 그림은 사용자가 직접 그려 넣었습니다([docs/ILLUSTRATIONS.md](./docs/ILLUSTRATIONS.md)).
 - **현재 상태:** 원문 문장은 검토된 것이지만, 단계 구성·"잘 모르겠어요" 보기·친구 대답·안전 약속 같은 추가 문구는 교육자 검토 전 초안(`draft`)입니다. 출시 전에 교육자 검토와 아동 관찰이 필요합니다.
 
 ## 학습 흐름
@@ -23,7 +23,9 @@
 - 화면에 들어가면 상황과 질문을, 보기를 누르면 그 보기를 한국어 음성으로 읽어 줍니다. 상단의 스피커 버튼으로 끌 수 있습니다.
 - 마무리 화면은 모든 이야기가 같습니다: "잘했어요! 오늘도 새로운 방법을 배웠어요." + 이야기별 마무리 문장 + 다시 연습하기 / 다른 이야기 만나기 / 탐험 지도로 돌아가기. 이야기 중에 말로 이야기한 적이 있으면, 아이가 한 말을 떠올리는 두 문장을 AI가 써서 설계서 마무리 문장 앞에 붙이고 같은 목소리로 읽어 줍니다(「오늘 내가 한 말」). 말한 적이 없으면 설계서 문장만 보입니다. 만든 문장은 그 이야기의 저장 상태에 남아 다시 열어도 새로 만들지 않습니다.
 
-## 영역과 이야기 (5편)
+## 영역과 이야기 (12편)
+
+### 설계서 이야기 (5편)
 
 | 영역(지도 장소) | ID | 이야기 | 활동 | 문구 출처 |
 | --- | --- | --- | --- | --- |
@@ -34,6 +36,22 @@
 | 자기관리 (수업 교실) | E01 | 선생님 설명 중 하고 싶은 말이 떠올랐어요 | 두 컷 상황 → 감정 고르기 → 이유 고르기 → 마음과 행동 알아보기(A~D 설명) → 나도 해볼 수 있어요 | 자기관리 설계서(국지우, `docs/content-design/ko/05_자기관리_국지우.md`) |
 
 문장은 `content-source/reviewed/scenarios/*.json`(PDF 전사)과 자기관리 설계서 전사(md)를 그대로 쓰며, 원문 오탈자(연칠, 바과하는, 새채기 등)도 검토 기록대로 보존합니다. 각 편의 `review.source`에 출처를, `docs/CONTENT_REVIEW.md`에 어떤 문장이 원문이고 어떤 요소가 추가 구성인지 적어 두었습니다.
+
+### 사회정서 7편 (2026-12-08 추가, 교육자 검토 전 초안)
+
+공통 흐름은 **상황 보기 → 정답 없는 탐색(감정·생각·몸의 변화) → 행동 선택 → 순서 맞추기 → 상황별 미션(건너뛸 수 있음)**입니다.
+
+| 영역 | ID | 이야기 | 상황별 미션 | 요청서 ID | 장면 그림 |
+| --- | --- | --- | --- | --- | --- |
+| 자기 인식 | A03 | 실수했을 때 내 마음 | 나에게 해 줄 말 고르기 | A02 | 새 그림 |
+| 자기 인식 | A04 | 잘 안될 때 내 몸의 신호 | 따라 말하기(멈춰요–쉬어요–물어봐요) | A03 | 새 그림 |
+| 관계 인식 | B03 | 서로 생각이 달라요 | 차례 정하기(피구·줄넘기) | C03 | 새 그림 |
+| 관계 관리 | C03 | 그만해 주세요 | 할 말 고르기 | D02 | 새 그림 |
+| 마음건강관리 | D02 | 잠깐 쉬고 싶어요 | 할 말 고르기 | D01 | 새 그림 |
+| 자기관리 | E02 | 내 가방을 차근차근 챙겨요 | 그림 카드 고르기(준비물) | B01 | 새 그림 |
+| 자기관리 | E04 | 놀이를 마치고 다음 활동을 준비해요 | 그림 카드 고르기(다음에 할 일) | B03 | 새 그림 |
+
+요청서의 A01(발표 실수 놀림)·C01(같이 놀고 싶어요)·C02(장난)·D03(새치기)·B02(하고 싶은 말) 이야기는 설계서 5편과 상황이 같아 2026-12-09에 뺐습니다(원고는 `content-source/removed-2026-12-09/`에 보관). 7편은 녹음이 없어 기기의 음성 합성으로 읽습니다(녹음할 문장 목록: [docs/NARRATION_PENDING.md](./docs/NARRATION_PENDING.md)).
 
 ## 활동 종류
 
@@ -75,7 +93,7 @@ pnpm preview             # 빌드 결과 미리보기 http://localhost:4173
 ### 검사
 
 ```bash
-pnpm validate            # 콘텐츠(5편 + UI 문구) 스키마·참조 검사
+pnpm validate            # 콘텐츠(12편 + UI 문구) 스키마·참조·이야기 규칙 검사
 pnpm typecheck
 pnpm test                # 단위 검사
 pnpm lint                # oxlint + prettier
@@ -96,7 +114,7 @@ appId(`com.maumlink.app`)와 앱 이름은 임시값입니다. Android WebView�
 
 ```
 content/
-  episode-index.json     영역 5곳, 이야기 5편의 목록·요약·태그
+  episode-index.json     영역 5곳, 이야기 12편의 목록·요약·태그
   episodes/<ID>.json     이야기별 내용(상황, 보기, 피드백, 카드, 대화, 안전 약속), 버전 관리
   ui.json                설정 화면 등 공통 UI 문구
 content-source/
@@ -128,9 +146,9 @@ docs/                    SPEC(요구), PLAN(작업·검증 기록), DECISIONS(�
 4. 제목용 글꼴(Jua)은 쓰인 글자만 담고 있으므로, 새 글자가 들어가면 `pnpm fonts`로 다시 만듭니다.
 5. 새 문구의 음성은 `pnpm narration:inventory`로 목록을 갱신한 뒤 녹음 파일을 만들어 `pnpm narration:import`로 넣습니다(아래 참고). 녹음이 없으면 브라우저 음성 합성으로 읽습니다.
 
-이야기는 단계형(`"format": "steps"`) 하나의 형식입니다. `steps` 배열에 `reflect`, `choice`, `conversation`, `sequence`, `emotion_body_match`, `expression_choice`, `note`를 순서대로 둡니다. `reflect` 보기에 `emotionId`를 주면 감정 얼굴 카드가 보이고, `situation.bubbles`는 장면 위 말풍선, `situation.panels`는 장면 컷 수(그림 `scene-<ID>-…`)입니다.
+이야기는 단계형(`"format": "steps"`) 하나의 형식입니다. `steps` 배열에 `reflect`, `choice`, `dialogue`, `conversation`, `sequence`, `emotion_body_match`, `expression_choice`, `note`와 사회정서 12편의 `phrase_practice`(말 고르기·따라 말하기), `picture_pick`(그림 카드 고르기), `turn_plan`(차례 정하기)을 순서대로 둡니다. `reflect`에 `multiSelect: true`를 주면 여러 개를 고를 수 있고, `sequence`의 `safetyCaption`은 위험할 때는 순서를 지키지 않아도 된다는 안내입니다. `reflect` 보기에 `emotionId`를 주면 감정 얼굴 카드가 보이고, `situation.bubbles`는 장면 위 말풍선, `situation.panels`는 장면 컷 수(그림 `scene-<ID>-…`)입니다.
 
-원문 문장은 `docs/CONTENT_REVIEW.md`의 규칙대로 바꾸지 않습니다. 원문을 바꾸려면 설계서 작성자 검토가 먼저입니다. 새 이야기를 더하려면 설계서가 먼저 있어야 하고, 그다음 `content/episodes/`와 `episode-index.json`, 검증기의 편수(`scripts/validate-behavior-content.ts`)를 함께 늘립니다.
+원문 문장은 `docs/CONTENT_REVIEW.md`의 규칙대로 바꾸지 않습니다. 원문을 바꾸려면 설계서 작성자 검토가 먼저입니다. 새 이야기를 더하려면 설계서나 요청서가 먼저 있어야 하고, 그다음 `content/episodes/`와 `episode-index.json`, 영역별 편수(`src/content/episodeIndex.ts`와 `scripts/validate-behavior-content.ts`의 `EPISODES_PER_DOMAIN`)를 함께 늘립니다.
 
 ## 그림 만들기
 
@@ -145,7 +163,7 @@ pnpm art:build                                # raw/ → public/img/v3 (400/800 
 
 ## 음성
 
-녹음 음성은 `src/services/narration/<voice>.json`이 문장과 MP3를 짝지어 두며, 기본 목소리는 ElevenLabs 아동 목소리 `lulu-lolipop`입니다(`public/audio/ko-lulu/`). 2026-10-13 기준 236개 문장이 모두 녹음되어 있어 화면이 읽는 고정 문장은 전부 같은 목소리로 나옵니다(말로 이야기하기의 AI 대답만 실행 중에 생성). 녹음되지 않은 문장이 생기면 브라우저 음성 합성이 대신 읽습니다.
+녹음 음성은 `src/services/narration/<voice>.json`이 문장과 MP3를 짝지어 두며, 기본 목소리는 ElevenLabs 아동 목소리 `lulu-lolipop`입니다(`public/audio/ko-lulu/`). 설계서 5편이 읽는 고정 문장은 모두 녹음되어 있어 같은 목소리로 나옵니다(말로 이야기하기의 AI 대답만 실행 중에 생성). 2026-12-08에 더한 사회정서 12편은 아직 녹음이 없어 브라우저 음성 합성이 대신 읽습니다. 녹음이 없는 문장 364개는 [docs/NARRATION_PENDING.md](./docs/NARRATION_PENDING.md)에 있습니다.
 
 새 문장을 녹음하려면 `pnpm narration:inventory`로 `content-source/narration/inventory.json`을 갱신한 뒤 `pnpm narration:generate:elevenlabs`(`.env.dev`의 `ELEVENLABS_API_KEY`, 같은 voice id·Eleven v4, 문장 종류별 감정 태그)로 빠진 문장만 `.narration-downloads/lulu-lolipop/`에 만들고, `pnpm narration:import .narration-downloads/lulu-lolipop --voice lulu-lolipop`으로 넣습니다. 생성 기록은 `content-source/narration/lulu-lolipop-generation.json`에 남습니다. 자세한 방법은 [docs/README-v1.md](./docs/README-v1.md)에 있습니다.
 
@@ -172,7 +190,7 @@ pnpm art:build                                # raw/ → public/img/v3 (400/800 
 
 | 저장 내용 | 키 |
 | --- | --- |
-| 완료 기록 | `maumlink.progress.mvp-v2` (이야기 ID A01·B01·C01·D01·E01) |
+| 완료 기록 | `maumlink.progress.mvp-v2` (이야기 ID 12개. 새 이야기를 더하거나 뺄 때 키를 바꾸지 않아 이전 기록이 유지됨) |
 | 탐험가 | `maumlink.profile.mvp-v1` (이전 색 이름 `sun/sky/leaf/peach`는 `haru/sora/mina/jun`으로 읽음) |
 | 설정 | `maumlink.settings.v1` |
 | 이야기별 진행 | `maumlink.session.mvp-v1.<ID>`, `maumlink.steps.mvp-v1.<ID>` |
@@ -193,6 +211,9 @@ pnpm art:build                                # raw/ → public/img/v3 (400/800 
 - [x] **음성 읽어주기:** 화면 진입 시 상황·질문, 보기 선택 시 보기를 읽어 줍니다. 녹음이 없는 새 문장은 브라우저 음성 합성을 씁니다.
 - [x] **예전 코드 정리:** 감정 중심 1.0 화면·엔진·검사·스크립트를 제거했고 `pnpm lint`가 통과합니다. 설계서 전사는 `content-source/reviewed/`에 보존합니다.
 - [x] **어른 설정 진입:** 지도 홈 오른쪽 위의 설정 버튼으로 엽니다(탐험가 바꾸기, 글자 크기, 소리, 음성).
+- [ ] **사회정서 7편 교육자 검토:** 7편의 문장 전체가 요청서 기반 초안입니다. 개발자가 더한 "잘 모르겠어요."(D02)도 검토 대상입니다(`docs/PLAN.md` 9-15).
+- [x] **사회정서 7편 그림:** 장면 7장, 목록 그림 7장, 미션 카드 11장과 "싫어요." 얼굴 1장을 모두 넣었습니다(2026-12-09). 선택으로 준비물 목록이 보이는 E02 장면을 다시 그릴 수 있습니다(`docs/ILLUSTRATIONS.md`).
+- [ ] **사회정서 7편 녹음:** 교육자 검토 뒤 `docs/NARRATION_PENDING.md`의 문장을 녹음하고 `tests/unit/pendingNarration.ts`에서 ID를 뺍니다.
 - [ ] **교육자 검토:** 원문 외 문구(단계 구성, "잘 모르겠어요", 친구 대답, 안전 약속)는 `review.state: "draft"`입니다. 검토 결과를 `content/episodes/*.json`에 반영하고 `version`과 `review.state`를 갱신합니다.
 - [x] **새 문장 녹음:** 2026-10-13 `pnpm narration:generate:elevenlabs`로 143문장 생성·가져오기, 236/236 녹음. 문장을 바꾸면 같은 명령을 다시 실행합니다.
 - [ ] 그림 사용권 확인, 실제 기기에서 스크린리더·오프라인·태블릿 검증, 아동 관찰

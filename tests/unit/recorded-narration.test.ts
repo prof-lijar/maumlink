@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest'
 import inventory from '../../content-source/narration/inventory.json'
 import { activeNarrationVoice, NARRATION_VOICES } from '../../src/services/narration/voices'
 import { resolveRecordedNarration } from '../../src/services/recordedNarration'
+import { isPendingSource, PENDING_NARRATION } from './pendingNarration'
 
 describe('recorded narration', () => {
   const clips = [
@@ -50,7 +51,16 @@ describe('recorded narration', () => {
     const missing = inventory.clips.filter(
       (phrase) => !resolveRecordedNarration(phrase.text, 'ko', activeNarrationVoice.clips),
     )
-    expect(missing.map((phrase) => phrase.text)).toEqual([])
+    // Only sentences that belong solely to the stories awaiting recording may be missing.
+    expect(
+      missing.filter((phrase) => !phrase.sources.every(isPendingSource)).map((p) => p.text),
+    ).toEqual([])
+    // Each pending story really lacks clips; drop its ID from the list once they are imported.
+    expect(
+      PENDING_NARRATION.filter(
+        (id) => !missing.some((phrase) => phrase.sources.some((s) => s.startsWith(`${id}.`))),
+      ),
+    ).toEqual([])
     // Reviewed sentences that were recorded for 1.0 are still spoken by the recording.
     expect(
       resolveRecordedNarration('눈물이 나온다, 고개가 숙여진다, 몸에 힘이 빠진다.', 'ko'),

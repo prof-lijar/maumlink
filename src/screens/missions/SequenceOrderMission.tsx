@@ -32,6 +32,12 @@ export function SequenceOrderMission({
         </h1>
         <p>{mission.instruction}</p>
       </div>
+      {mission.safetyCaption && (
+        <p className="garden-note garden-seq-safety">
+          <span aria-hidden="true">🛟 </span>
+          {mission.safetyCaption}
+        </p>
+      )}
       <ol className="garden-seq-slots" aria-label="고른 순서">
         {mission.cards.map((_, index) => {
           const id = state.placed[index]

@@ -1,5 +1,6 @@
 import { useEffect, useEffectEvent, useId, useRef } from 'react'
 import { createPortal } from 'react-dom'
+import { getEpisode } from '@/content/episodeIndex'
 import { episodeThumb } from '@/design/devkitAssets'
 import { useAutoRead } from '@/services/useSpeak'
 import { Cta } from './gameParts'
@@ -80,7 +81,13 @@ export function StoryDialog({
         aria-describedby={`${id}-body`}
         className="garden-dialog__card"
       >
-        <img className="garden-dialog__thumb" src={episodeThumb[episodeId]} alt="" />
+        {episodeThumb[episodeId] ? (
+          <img className="garden-dialog__thumb" src={episodeThumb[episodeId]} alt="" />
+        ) : (
+          <span className="garden-dialog__thumb garden-dialog__thumb--glyph" aria-hidden="true">
+            {getEpisode(episodeId)?.symbol}
+          </span>
+        )}
         <span className="garden-dialog__story">{storyTitle}</span>
         <h2 id={`${id}-title`} className="garden-dialog__title">
           {copy.title}

@@ -40,10 +40,10 @@ describe('main flow: start → explorer → map → area → story', () => {
     expect(
       screen.getByRole('heading', { name: '안녕! 오늘은 어느 곳을 탐험할까요?' }),
     ).toBeInTheDocument()
-    expect(screen.getByRole('status', { name: /전체 5개 중 0퍼센트/ })).toBeInTheDocument()
-    await user.click(screen.getByRole('button', { name: /^관계 인식, 운동장, 1개 중 0개 완료/ }))
+    expect(screen.getByRole('status', { name: /전체 12개 중 0퍼센트/ })).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: /^관계 인식, 운동장, 2개 중 0개 완료/ }))
     expect(screen.getByRole('heading', { name: '관계 인식' })).toBeInTheDocument()
-    expect(screen.getByRole('heading', { name: '에피소드 1개' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: '에피소드 2개' })).toBeInTheDocument()
     await user.click(screen.getByRole('button', { name: /친구들과 함께 놀고 싶어요/ }))
     expect(screen.getByRole('heading', { name: '상황을 살펴봐요' })).toBeInTheDocument()
     expect(screen.getByText('이야기 01 · 친구들과 함께 놀고 싶어요')).toBeInTheDocument()
@@ -92,7 +92,7 @@ describe('main flow: start → explorer → map → area → story', () => {
     expect(screen.queryByAltText('안내 강아지')).not.toBeInTheDocument()
   })
 
-  it('holds one reviewed story per social-emotional area', () => {
+  it('holds 12 stories in one map: each area starts with its reviewed story', () => {
     expect(episodeIndex.domains.map((d) => d.name)).toEqual([
       '자기 인식',
       '관계 인식',
@@ -102,18 +102,28 @@ describe('main flow: start → explorer → map → area → story', () => {
     ])
     expect(episodeIndex.episodes.map((e) => `${e.domainId}:${e.id}`)).toEqual([
       'A:A01',
+      'A:A03',
+      'A:A04',
       'B:B01',
+      'B:B03',
       'C:C01',
+      'C:C03',
       'D:D01',
+      'D:D02',
       'E:E01',
+      'E:E02',
+      'E:E04',
     ])
+    // Every title differs, so each story can be told apart on the list.
+    expect(new Set(episodeIndex.episodes.map((e) => e.title)).size).toBe(12)
   })
 
   it('keeps progress separate from the previous 1.0 lesson records', () => {
     localStorage.setItem('maumlink.progress.v1', JSON.stringify({ entries: { old: { times: 1 } } }))
-    expect(episodeIndex.episodes).toHaveLength(5)
+    expect(episodeIndex.episodes).toHaveLength(12)
     expect(useMvpProgress.getState().completedEpisodeIds).toEqual([])
-    expect(completionPercent(1)).toBe(20)
+    expect(completionPercent(1)).toBe(8)
+    expect(completionPercent(12)).toBe(100)
   })
 })
 

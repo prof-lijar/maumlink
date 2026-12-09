@@ -25,11 +25,29 @@ const manifest = JSON.parse(readFileSync(join(artDir, 'manifest.json'), 'utf8'))
   items: Item[]
 }
 const byId = new Map(manifest.items.map((it) => [it.id, it]))
+/**
+ * Pictures drawn by hand for the 사회정서 12편 need no manifest entry (the manifest is the
+ * prompt list for generated art): the file name says what the picture is.
+ *   scene-<ID>.png          the situation picture (landscape, opaque)
+ *   thumb-<ID>.png          the story-list picture (square)
+ *   card-<ID>-<item>.png    a mission card (square), e.g. card-E02-notebook.png
+ *   face-<emotion>.png      a feeling face (square) for an `emotionId`, e.g. face-dislike.png
+ */
+const byName = (id: string): Item | undefined =>
+  /^scene-[A-E]\d{2}$/.test(id)
+    ? { id, group: 'scenes', transparent: false }
+    : /^thumb-[A-E]\d{2}$/.test(id)
+      ? { id, group: 'thumbs', transparent: true }
+      : /^card-[A-E]\d{2}-[a-z0-9-]+$/.test(id)
+        ? { id, group: 'cards', transparent: true }
+        : /^face-[a-z][a-z-]*$/.test(id)
+          ? { id, group: 'faces', transparent: true }
+          : undefined
 
 for (const file of readdirSync(rawDir)) {
   if (!/\.png$/i.test(file)) continue
   const id = basename(file, extname(file))
-  const item = byId.get(id)
+  const item = byId.get(id) ?? byName(id)
   if (!item) continue
   const input = sharp(join(rawDir, file))
   if (item.transparent) {

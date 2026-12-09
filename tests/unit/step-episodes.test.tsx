@@ -35,7 +35,8 @@ function play(id: string) {
 
 describe('step episode data and mission engines', () => {
   it('loads the step episodes', () => {
-    expect(stepEpisodes.map((episode) => episode.id).sort()).toEqual([
+    expect(stepEpisodes).toHaveLength(12)
+    expect(stepEpisodes.map((episode) => episode.id).filter((id) => id.endsWith('01'))).toEqual([
       'A01',
       'B01',
       'C01',

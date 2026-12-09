@@ -2084,3 +2084,115 @@
     animation: none;
   }
 }
+
+/* ── 사회정서 12편 missions (2026-12-08): picture pick, turn plan, phrase practice ── */
+.garden-pick-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(calc(132px * var(--gs)), 1fr));
+  gap: 10px;
+}
+.garden-pick-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 112px;
+  padding: 12px 10px;
+  border: 2.5px solid #fff;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 4px 0 var(--garden-card-shadow);
+  color: var(--garden-ink);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.garden-pick-tile[data-found='true'] {
+  border-color: var(--garden-orange-accent);
+  background: var(--garden-tint-warm);
+  box-shadow: 0 4px 0 #f3b887;
+}
+.garden-pick-tile:focus-visible {
+  outline: 3px solid var(--garden-orange-deep);
+  outline-offset: 2px;
+}
+.garden-pick-tile__symbol {
+  font-size: calc(38px * var(--gs));
+  line-height: 1.1;
+}
+.garden-pick-tile__image {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+}
+.garden-pick-tile__text {
+  font-family: var(--garden-font-display);
+  font-size: calc(17px * var(--gs));
+}
+.garden-pick-tile__check {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  background: var(--garden-orange-accent);
+  color: #fff;
+  font-weight: 700;
+}
+.garden-pick-tile--row {
+  flex-direction: row;
+  min-height: 72px;
+  gap: 10px;
+}
+.garden-plan-slot {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.garden-plan-slot__label {
+  margin: 0;
+  font-family: var(--garden-font-display);
+  font-size: calc(18px * var(--gs));
+  color: var(--garden-orange-deep);
+}
+.garden-plan-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.garden-phrase {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.garden-phrase__to {
+  align-self: flex-end;
+  margin: 0;
+  padding: 6px 14px;
+  border: 2px solid #9cc7e6;
+  border-radius: 999px;
+  background: #eef6fd;
+  color: #245c87;
+  font-size: calc(14px * var(--gs));
+  font-weight: 700;
+}
+.garden-seq-safety {
+  font-weight: 700;
+}
+
+/* ── stories whose picture does not exist yet (2026-12-08) ────────────────── */
+/* No scene frame: the story card stands on its own instead of overlapping a picture. */
+.garden-scene--text .garden-guide {
+  margin: 0;
+}
+/* Story dialog and list tile fall back to the story's symbol. */
+.garden-dialog__thumb--glyph {
+  display: grid;
+  place-items: center;
+  font-size: 44px;
+  line-height: 1;
+}

@@ -29,6 +29,8 @@ interface Props {
   children?: ReactNode
   /** `garden` renders the life-garden handoff card (letter badge, orange selection). */
   variant?: 'storybook' | 'garden'
+  /** Pick-several lists: a checkbox inside a `group` instead of a radio. */
+  multi?: boolean
 }
 
 /** Action / multiple-choice card (PRD §6.7): letter badge, text, speaker; min 96 px tall. */
@@ -45,6 +47,7 @@ export function ChoiceCard({
   onSpeak,
   children,
   variant = 'storybook',
+  multi = false,
 }: Props) {
   const { t } = useT()
   const garden = variant === 'garden'
@@ -62,7 +65,7 @@ export function ChoiceCard({
     >
       <button
         type="button"
-        role="radio"
+        role={multi ? 'checkbox' : 'radio'}
         aria-checked={selected}
         data-option={id}
         className={
@@ -71,6 +74,8 @@ export function ChoiceCard({
             : 'tap min-w-0 flex flex-1 items-center gap-3 px-4 py-4 text-left md:px-5'
         }
         onKeyDown={(event) => {
+          // Arrow keys move and select within a radio group; checkboxes use Tab and Space.
+          if (multi) return
           if (
             !['ArrowRight', 'ArrowDown', 'ArrowLeft', 'ArrowUp', 'Home', 'End'].includes(event.key)
           )
